@@ -35,7 +35,7 @@ export default function MobileGate({ children }) {
                 flex
                 items-center
                 justify-center
-                bg-[#050816]
+                bg-canvas
                 overflow-hidden
                 relative
                 px-6
@@ -52,7 +52,7 @@ export default function MobileGate({ children }) {
 
                     rounded-full
 
-                    bg-fuchsia-500/20
+                    bg-accent/20
 
                     blur-[120px]
                 "
@@ -69,7 +69,7 @@ export default function MobileGate({ children }) {
 
                     rounded-full
 
-                    bg-cyan-500/20
+                    bg-accent/20
 
                     blur-[120px]
                 "
@@ -98,23 +98,23 @@ export default function MobileGate({ children }) {
                         w-24
                         h-24
 
-                        rounded-[32px]
+                        rounded-2xl
 
-                        bg-gradient-to-br
-                        from-fuchsia-500
-                        via-pink-500
-                        to-cyan-400
+                        bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                        
+                        
+                        
 
                         flex
                         items-center
                         justify-center
 
                         shadow-2xl
-                        shadow-fuchsia-500/30
+                        
                     "
                 >
 
-                    <i className="bi bi-display text-white text-4xl"></i>
+                    <i className="bi bi-display text-fg text-4xl"></i>
 
                 </div>
 
@@ -125,10 +125,10 @@ export default function MobileGate({ children }) {
                         mt-8
 
                         text-3xl
-                        font-black
+                        font-medium
                         tracking-tight
 
-                        text-white
+                        text-fg
                     "
                 >
                     Open on desktop
@@ -140,7 +140,7 @@ export default function MobileGate({ children }) {
                     className="
                         mt-4
 
-                        text-white/50
+                        text-fg/50
                         leading-7
                     "
                 >

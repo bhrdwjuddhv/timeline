@@ -26,20 +26,20 @@ function LogoutBtn() {
                 py-3
                 rounded-2xl
                 border
-                border-white/10
-                bg-white/5
+                border-fg/10
+                bg-fg/5
                 backdrop-blur-2xl
-                hover:bg-white/10
+                hover:bg-fg/10
                 transition-all
                 duration-300
-                hover:scale-105
+                hover:scale-[1.02]
                 shadow-lg
-                hover:shadow-fuchsia-500/20
+                
                 flex
                 items-center
                 gap-3
-                text-white/80
-                hover:text-white
+                text-fg/80
+                hover:text-fg
             "
         >
             {/* Glow */}
@@ -50,10 +50,10 @@ function LogoutBtn() {
                 group-hover:opacity-100
                 transition
                 duration-500
-                bg-gradient-to-r
-                from-fuchsia-500/10
-                via-transparent
-                to-cyan-500/10
+                
+                
+                
+                
             " />
 
             {/* Icon */}
@@ -63,16 +63,16 @@ function LogoutBtn() {
                 w-9
                 h-9
                 rounded-xl
-                bg-gradient-to-br
-                from-fuchsia-500
-                to-orange-400
+                bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                
+                
                 flex
                 items-center
                 justify-center
                 shadow-lg
-                shadow-fuchsia-500/20
+                
             ">
-                <i className="bi bi-box-arrow-right text-white text-sm"></i>
+                <i className="bi bi-box-arrow-right text-fg text-sm"></i>
             </div>
 
             {/* Text */}

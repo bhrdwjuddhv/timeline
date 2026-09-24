@@ -63,7 +63,7 @@ export default function AcceptTermsModal({ onAccepted }) {
                 items-center
                 justify-center
                 px-6
-                bg-black/60
+                bg-canvas/60
                 backdrop-blur-xl
             "
         >
@@ -91,23 +91,23 @@ export default function AcceptTermsModal({ onAccepted }) {
                     w-full
                     max-w-md
 
-                    rounded-[32px]
+                    rounded-2xl
 
                     border
-                    border-white/10
+                    border-fg/10
 
                     shadow-2xl
                     backdrop-blur-3xl
 
                     p-8
 
-                    bg-slate-900/90
+                    bg-zinc-900/90
                 "
             >
 
                 {/* GLOW */}
 
-                <div className="absolute inset-0 bg-gradient-to-br from-fuchsia-500/10 via-transparent to-cyan-500/10 pointer-events-none" />
+                <div className="absolute inset-0     pointer-events-none" />
 
                 <div className="relative flex flex-col items-center text-center">
 
@@ -118,7 +118,7 @@ export default function AcceptTermsModal({ onAccepted }) {
                             w-20
                             h-20
 
-                            rounded-3xl
+                            rounded-2xl
 
                             flex
                             items-center
@@ -127,12 +127,12 @@ export default function AcceptTermsModal({ onAccepted }) {
                             text-4xl
 
                             shadow-2xl
-                            shadow-fuchsia-500/10
+                            
 
                             mb-6
 
-                            bg-fuchsia-500/15
-                            text-fuchsia-400
+                            bg-accent/15
+                            text-accent
                         "
                     >
                         <i className="bi bi-file-earmark-check-fill" />
@@ -143,9 +143,9 @@ export default function AcceptTermsModal({ onAccepted }) {
                     <h2
                         className="
                             text-3xl
-                            font-black
+                            font-medium
                             tracking-tight
-                            text-white
+                            text-fg
                         "
                     >
                         Review & Accept
@@ -159,7 +159,7 @@ export default function AcceptTermsModal({ onAccepted }) {
                             text-sm
                             leading-7
                             max-w-sm
-                            text-white/55
+                            text-fg/55
                         "
                     >
                         Before using Timeline, please review and accept the Terms of Use and Privacy Policy.
@@ -182,8 +182,8 @@ export default function AcceptTermsModal({ onAccepted }) {
                             rel="noreferrer"
                             className="
                                 text-sm
-                                text-fuchsia-400
-                                hover:text-fuchsia-300
+                                text-accent
+                                hover:text-accent
                                 font-semibold
                                 transition-colors
                             "
@@ -197,8 +197,8 @@ export default function AcceptTermsModal({ onAccepted }) {
                             rel="noreferrer"
                             className="
                                 text-sm
-                                text-cyan-400
-                                hover:text-cyan-300
+                                text-accent
+                                hover:text-accent
                                 font-semibold
                                 transition-colors
                             "
@@ -234,9 +234,9 @@ export default function AcceptTermsModal({ onAccepted }) {
                                 hover:cursor-pointer
                                 disabled:opacity-50
                                 disabled:cursor-not-allowed
-                                bg-white/5
-                                hover:bg-white/10
-                                text-white
+                                bg-fg/5
+                                hover:bg-fg/10
+                                text-fg
                             "
                         >
                             Log Out
@@ -251,16 +251,16 @@ export default function AcceptTermsModal({ onAccepted }) {
                                 py-4
                                 rounded-2xl
                                 font-semibold
-                                text-white
+                                bg-fg text-canvas hover:bg-fg/85
                                 hover:cursor-pointer
-                                bg-gradient-to-r
-                                from-fuchsia-500
-                                to-cyan-500
+                                
+                                
+                                
                                 hover:scale-[1.02]
                                 transition-all
                                 duration-300
                                 shadow-2xl
-                                shadow-fuchsia-500/20
+                                
                                 disabled:opacity-50
                                 disabled:cursor-not-allowed
                                 disabled:scale-100

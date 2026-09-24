@@ -155,21 +155,21 @@ export default function RenameCalendarModal({
                 overflow-hidden
                 w-full
                 max-w-2xl
-                rounded-[36px]
+                rounded-2xl
                 border
                 shadow-2xl
                 backdrop-blur-3xl
                 p-8
                 ${
                           isDark
-                              ? "border-white/10 bg-slate-900/85"
+                              ? "border-white/10 bg-zinc-900/85"
                               : "border-black/10 bg-white/85"
                       }
               `}
                   >
 
                     {/* GLOW */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-fuchsia-500/5 pointer-events-none"></div>
+                    <div className="absolute inset-0     pointer-events-none"></div>
 
                     {/* HEADER */}
                     <div className="relative flex items-start justify-between mb-8">
@@ -180,16 +180,16 @@ export default function RenameCalendarModal({
                             className="
                       w-16
                       h-16
-                      rounded-3xl
-                      bg-gradient-to-br
-                      from-cyan-500
-                      to-fuchsia-500
+                      rounded-2xl
+                      bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                      
+                      
                       flex
                       items-center
                       justify-center
-                      text-white
+                      
                       shadow-2xl
-                      shadow-cyan-500/20
+                      
                       mb-5
                     "
                         >
@@ -199,12 +199,12 @@ export default function RenameCalendarModal({
                         <h2
                             className={`
                       text-4xl
-                      font-black
+                      font-medium
                       tracking-tight
                       ${
                                 isDark
                                     ? "text-white"
-                                    : "text-slate-900"
+                                    : "text-zinc-900"
                             }
                     `}
                         >
@@ -219,7 +219,7 @@ export default function RenameCalendarModal({
                       ${
                                 isDark
                                     ? "text-white/50"
-                                    : "text-slate-500"
+                                    : "text-zinc-500"
                             }
                     `}
                         >
@@ -242,7 +242,7 @@ export default function RenameCalendarModal({
                     ${
                               isDark
                                   ? "hover:bg-white/10 text-white/60"
-                                  : "hover:bg-black/5 text-slate-600"
+                                  : "hover:bg-black/5 text-zinc-600"
                           }
                   `}
                       >
@@ -268,7 +268,7 @@ export default function RenameCalendarModal({
                       ${
                                 isDark
                                     ? "text-white/70"
-                                    : "text-slate-700"
+                                    : "text-zinc-700"
                             }
                     `}
                         >
@@ -297,8 +297,8 @@ export default function RenameCalendarModal({
                       outline-none
                       ${
                                 isDark
-                                    ? "border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-cyan-400/50 focus:bg-white/10"
-                                    : "border-black/10 bg-black/[0.03] text-slate-900 placeholder-slate-400 focus:border-cyan-400 focus:bg-white"
+                                    ? "border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-accent/50 focus:bg-white/10"
+                                    : "border-black/10 bg-black/[0.03] text-zinc-900 placeholder-zinc-400 focus:border-accent focus:bg-white"
                             }
                     `}
                         />
@@ -316,7 +316,7 @@ export default function RenameCalendarModal({
                       ${
                                 isDark
                                     ? "text-white/70"
-                                    : "text-slate-700"
+                                    : "text-zinc-700"
                             }
                     `}
                         >
@@ -345,8 +345,8 @@ export default function RenameCalendarModal({
                       outline-none
                       ${
                                 isDark
-                                    ? "border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-fuchsia-400/50 focus:bg-white/10"
-                                    : "border-black/10 bg-black/[0.03] text-slate-900 placeholder-slate-400 focus:border-fuchsia-400 focus:bg-white"
+                                    ? "border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-accent/50 focus:bg-white/10"
+                                    : "border-black/10 bg-black/[0.03] text-zinc-900 placeholder-zinc-400 focus:border-accent focus:bg-white"
                             }
                     `}
                         />
@@ -355,7 +355,7 @@ export default function RenameCalendarModal({
                       {/* PREVIEW */}
                       <div
                           className={`
-                    rounded-3xl
+                    rounded-2xl
                     border
                     p-6
                     ${
@@ -373,16 +373,16 @@ export default function RenameCalendarModal({
                         w-14
                         h-14
                         rounded-2xl
-                        bg-gradient-to-br
-                        from-fuchsia-500
-                        to-cyan-400
+                        bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                        
+                        
                         flex
                         items-center
                         justify-center
-                        text-white
+                        
                         text-2xl
                         shadow-lg
-                        shadow-fuchsia-500/20
+                        
                       "
                           >
                             <i className={`bi ${calendar.icon || "bi-calendar3"}`}></i>
@@ -393,11 +393,11 @@ export default function RenameCalendarModal({
                             <div
                                 className={`
                           text-xl
-                          font-bold
+                          font-semibold
                           ${
                                     isDark
                                         ? "text-white"
-                                        : "text-slate-900"
+                                        : "text-zinc-900"
                                 }
                         `}
                             >
@@ -414,7 +414,7 @@ export default function RenameCalendarModal({
                           ${
                                     isDark
                                         ? "text-white/50"
-                                        : "text-slate-500"
+                                        : "text-zinc-500"
                                 }
                         `}
                             >
@@ -445,7 +445,7 @@ export default function RenameCalendarModal({
                       ${
                                 isDark
                                     ? "bg-white/5 hover:bg-white/10 text-white"
-                                    : "bg-black/[0.04] hover:bg-black/[0.08] text-slate-900"
+                                    : "bg-black/[0.04] hover:bg-black/[0.08] text-zinc-900"
                             }
                     `}
                         >
@@ -466,16 +466,16 @@ export default function RenameCalendarModal({
                       py-4
                       rounded-2xl
                       font-semibold
-                      text-white
-                      bg-gradient-to-r
-                      from-cyan-500
-                      via-blue-500
-                      to-fuchsia-500
+                      bg-fg text-canvas hover:bg-fg/85
+                      
+                      
+                      
+                      
                       hover:scale-[1.02]
                       transition-all
                       duration-300
                       shadow-2xl
-                      shadow-cyan-500/20
+                      
                       disabled:opacity-50
                       disabled:cursor-not-allowed
                     "

@@ -309,7 +309,7 @@ export default function BrandCalendarPage({
 
     if (loadingShared) {
         return (
-            <div className="min-h-screen flex items-center justify-center text-white">
+            <div className="min-h-screen flex items-center justify-center text-fg">
                 Loading shared calendar...
             </div>
         );
@@ -324,30 +324,30 @@ export default function BrandCalendarPage({
     if (!calendar) {
         if (readOnly) {
             return (
-                <div className="relative min-h-screen overflow-hidden bg-[#050816] flex items-center justify-center px-6">
-                    <div className="absolute top-[-200px] left-[-120px] w-[700px] h-[700px] rounded-full bg-fuchsia-500/20 blur-[150px]" />
-                    <div className="absolute bottom-[-200px] right-[-120px] w-[700px] h-[700px] rounded-full bg-cyan-500/20 blur-[150px]" />
+                <div className="relative min-h-screen overflow-hidden bg-canvas flex items-center justify-center px-6">
+                    <div className="absolute top-[-200px] left-[-120px] w-[700px] h-[700px] rounded-full bg-accent/20 blur-[150px]" />
+                    <div className="absolute bottom-[-200px] right-[-120px] w-[700px] h-[700px] rounded-full bg-accent/20 blur-[150px]" />
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="relative z-10 w-full max-w-xl rounded-[36px] border border-white/10 bg-white/[0.04] backdrop-blur-2xl p-12 text-center shadow-2xl"
+                        className="relative z-10 w-full max-w-xl rounded-2xl border border-fg/10 bg-fg/[0.04] backdrop-blur-2xl p-12 text-center shadow-2xl"
                     >
-                        <div className="w-28 h-28 mx-auto rounded-[32px] bg-gradient-to-br from-fuchsia-500 to-cyan-400 flex items-center justify-center shadow-2xl shadow-fuchsia-500/30">
+                        <div className="w-28 h-28 mx-auto rounded-2xl bg-accent/10 text-accent ring-1 ring-inset ring-accent/20   flex items-center justify-center shadow-2xl ">
                             <span className="text-5xl">📅</span>
                         </div>
 
-                        <h1 className="mt-10 text-4xl font-black text-white">
+                        <h1 className="mt-10 text-4xl font-medium text-fg">
                             Shared calendar not found
                         </h1>
 
-                        <p className="mt-6 text-lg leading-8 text-white/60">
+                        <p className="mt-6 text-lg leading-8 text-fg/60">
                             This shared calendar may have been deleted or the link is invalid.
                         </p>
 
                         <button
                             onClick={() => { window.location.href = "/"; }}
-                            className="mt-10 px-10 py-4 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-white font-semibold shadow-xl shadow-fuchsia-500/30 hover:scale-105 transition-all"
+                            className="mt-10 px-10 py-4 rounded-2xl bg-fg text-canvas hover:bg-fg/85    font-semibold shadow-xl  hover:scale-[1.02] transition-all"
                         >
                             Go Home
                         </button>

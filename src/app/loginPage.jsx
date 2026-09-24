@@ -223,7 +223,7 @@ function Login() {
             relative
             min-h-screen
             overflow-hidden
-            bg-[#050816]
+            bg-canvas
         "
         >
 
@@ -260,7 +260,7 @@ function Login() {
 
                     rounded-full
 
-                    bg-fuchsia-500/20
+                    bg-accent/20
 
                     blur-[140px]
                 "
@@ -277,7 +277,7 @@ function Login() {
 
                     rounded-full
 
-                    bg-cyan-500/20
+                    bg-accent/20
 
                     blur-[140px]
                 "
@@ -307,17 +307,17 @@ function Login() {
                     w-full
                     max-w-lg
 
-                    rounded-[40px]
+                    rounded-2xl
 
                     border
-                    border-white/10
+                    border-fg/10
 
-                    bg-white/[0.04]
+                    bg-fg/[0.04]
 
                     backdrop-blur-3xl
 
                     shadow-2xl
-                    shadow-fuchsia-500/10
+                    
 
                     p-10
                     md:p-14
@@ -340,12 +340,12 @@ function Login() {
                             w-24
                             h-24
 
-                            rounded-[32px]
+                            rounded-2xl
 
                             overflow-hidden
 
                             shadow-2xl
-                            shadow-fuchsia-500/30
+                            
                         "
                         >
 
@@ -362,10 +362,10 @@ function Login() {
                             mt-8
 
                             text-5xl
-                            font-black
+                            font-medium
                             tracking-tight
 
-                            text-white
+                            text-fg
                         "
                         >
                             Welcome Back
@@ -378,7 +378,7 @@ function Login() {
                             text-lg
                             leading-8
 
-                            text-white/60
+                            text-fg/60
                         "
                         >
                             Continue building immersive
@@ -428,9 +428,9 @@ function Login() {
                         py-4
                         rounded-2xl
                         border
-                        border-white/10
-                        bg-white/[0.03]
-                        hover:bg-white/[0.06]
+                        border-fg/10
+                        bg-fg/[0.03]
+                        hover:bg-fg/[0.06]
                         hover:scale-[1.02]
                         transition-all
                     "
@@ -441,20 +441,20 @@ function Login() {
                             w-10
                             h-10
                             rounded-full
-                            bg-white
+                            bg-fg
                             flex
                             items-center
                             justify-center
                         "
                         >
 
-                            <i className="bi bi-google text-black"></i>
+                            <i className="bi bi-google text-canvas"></i>
 
                         </div>
 
                         <span
                             className="
-                            text-white
+                            text-fg
                             font-semibold
                             text-lg
                         "
@@ -474,7 +474,7 @@ function Login() {
                     "
                     >
 
-                        <div className="flex-1 h-px bg-white/10"></div>
+                        <div className="flex-1 h-px bg-fg/10"></div>
 
                         <span
                             className="
@@ -482,13 +482,13 @@ function Login() {
                             uppercase
                             tracking-[0.25em]
 
-                            text-white/40
+                            text-fg/40
                         "
                         >
                         OR
                     </span>
 
-                        <div className="flex-1 h-px bg-white/10"></div>
+                        <div className="flex-1 h-px bg-fg/10"></div>
                     </div>
 
                     {/* FORM */}
@@ -585,7 +585,7 @@ function Login() {
 
                         text-center
 
-                        text-white/50
+                        text-fg/50
                     "
                     >
 
@@ -595,8 +595,8 @@ function Login() {
                             to="/signup"
 
                             className="
-                            text-fuchsia-400
-                            hover:text-fuchsia-300
+                            text-accent
+                            hover:text-accent
 
                             font-semibold
 

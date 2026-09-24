@@ -9,8 +9,8 @@ export default function PrivacyPage() {
         <div
             className="
                 min-h-screen
-                bg-[#050816]
-                text-white
+                bg-canvas
+                text-fg
                 px-6
                 py-20
             "
@@ -18,9 +18,9 @@ export default function PrivacyPage() {
 
             {/* GLOWS */}
 
-            <div className="fixed top-0 right-0 w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[150px] pointer-events-none" />
+            <div className="fixed top-0 right-0 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[150px] pointer-events-none" />
 
-            <div className="fixed bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-fuchsia-500/10 blur-[150px] pointer-events-none" />
+            <div className="fixed bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[150px] pointer-events-none" />
 
             <div
                 className="
@@ -41,8 +41,8 @@ export default function PrivacyPage() {
                         gap-2
 
                         text-sm
-                        text-white/50
-                        hover:text-white
+                        text-fg/50
+                        hover:text-fg
 
                         transition-colors
 
@@ -58,14 +58,14 @@ export default function PrivacyPage() {
                 <h1
                     className="
                         text-5xl
-                        font-black
+                        font-medium
                         tracking-tight
                     "
                 >
                     Privacy Policy
                 </h1>
 
-                <p className="mt-4 text-white/40 text-sm">
+                <p className="mt-4 text-fg/40 text-sm">
                     Last updated: {LAST_UPDATED}
                 </p>
 
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
                     className="
                         mt-12
                         space-y-10
-                        text-white/70
+                        text-fg/70
                         leading-8
                         text-[15px]
                     "
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             1. What We Collect
                         </h2>
 
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             2. Your Content
                         </h2>
 
@@ -107,7 +107,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             3. Local Storage
                         </h2>
 
@@ -119,7 +119,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             4. Sharing
                         </h2>
 
@@ -131,7 +131,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             5. No Ads, No Analytics, No Data Selling
                         </h2>
 
@@ -143,7 +143,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             6. Third-Party Services
                         </h2>
 
@@ -155,7 +155,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             7. Account Deletion
                         </h2>
 
@@ -167,7 +167,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             8. Data Retention
                         </h2>
 
@@ -179,7 +179,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             9. Changes to This Policy
                         </h2>
 
@@ -191,7 +191,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-bold text-white mb-3">
+                        <h2 className="text-xl font-semibold text-fg mb-3">
                             10. Contact
                         </h2>
 
@@ -201,7 +201,7 @@ export default function PrivacyPage() {
                                 href="https://github.com/bhrdwjuddhv"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-fuchsia-400 hover:text-fuchsia-300 transition-colors"
+                                className="text-accent hover:text-accent transition-colors"
                             >
                                 GitHub
                             </a>{" "}
@@ -210,7 +210,7 @@ export default function PrivacyPage() {
                                 href="https://www.linkedin.com/in/bhrdwjuddhv/"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-fuchsia-400 hover:text-fuchsia-300 transition-colors"
+                                className="text-accent hover:text-accent transition-colors"
                             >
                                 LinkedIn
                             </a>.
@@ -222,13 +222,13 @@ export default function PrivacyPage() {
 
                 {/* FOOTER LINKS */}
 
-                <div className="mt-16 pt-8 border-t border-white/10 flex gap-6">
+                <div className="mt-16 pt-8 border-t border-fg/10 flex gap-6">
 
-                    <Link to="/terms" className="text-sm text-white/40 hover:text-white transition-colors">
+                    <Link to="/terms" className="text-sm text-fg/40 hover:text-fg transition-colors">
                         Terms of Use
                     </Link>
 
-                    <Link to="/" className="text-sm text-white/40 hover:text-white transition-colors">
+                    <Link to="/" className="text-sm text-fg/40 hover:text-fg transition-colors">
                         Back to Timeline
                     </Link>
 

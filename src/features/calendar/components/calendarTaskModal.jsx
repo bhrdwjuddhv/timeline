@@ -309,7 +309,7 @@ export default function CalendarTaskModal({
             fixed inset-0
             z-[999]
             flex items-center justify-center
-            bg-black/60
+            bg-canvas/60
             backdrop-blur-xl
             p-4
           "
@@ -340,9 +340,9 @@ export default function CalendarTaskModal({
               relative
               w-full
               max-w-[560px]
-              rounded-[36px]
-              border border-white/10
-              bg-[#0f172a]/95
+              rounded-2xl
+              border border-fg/10
+              bg-surface/95
               overflow-hidden
               shadow-[0_20px_80px_rgba(0,0,0,0.5)]
             "
@@ -351,10 +351,10 @@ export default function CalendarTaskModal({
                             className="
                 absolute
                 inset-0
-                bg-gradient-to-br
-                from-fuchsia-500/10
-                via-cyan-500/5
-                to-transparent
+                
+                
+                
+                
                 pointer-events-none
               "
                         />
@@ -365,14 +365,14 @@ export default function CalendarTaskModal({
 
                                 <div>
 
-                                    <div className="text-white/50 text-sm mb-2">
+                                    <div className="text-fg/50 text-sm mb-2">
                                         {
                                             fixedCalendar?.name ||
                                             fixedCalendar
                                         }
                                     </div>
 
-                                    <h1 className="text-3xl font-black text-white">
+                                    <h1 className="text-3xl font-medium text-fg">
                                         {editingTask
                                             ? "Edit Task"
                                             : "Create Task"}
@@ -385,9 +385,9 @@ export default function CalendarTaskModal({
                                     className="
                     w-12 h-12
                     rounded-2xl
-                    bg-white/5
-                    hover:bg-white/10
-                    text-white
+                    bg-fg/5
+                    hover:bg-fg/10
+                    text-fg
                     transition-all
                   "
                                 >
@@ -402,10 +402,10 @@ export default function CalendarTaskModal({
                                     className="
                       flex-1
                       rounded-2xl
-                      border border-white/10
-                      bg-white/5
+                      border border-fg/10
+                      bg-fg/5
                       px-5 py-4
-                      text-white/70
+                      text-fg/70
                     "
                                 >
 
@@ -413,7 +413,7 @@ export default function CalendarTaskModal({
                                         Start Date
                                     </div>
 
-                                    <div className="font-bold text-lg text-white">
+                                    <div className="font-semibold text-lg text-fg">
                                         {editingTask?.startDate ||
                                             selectedDate}
                                     </div>
@@ -424,10 +424,10 @@ export default function CalendarTaskModal({
                                     className="
                       flex-1
                       rounded-2xl
-                      border border-white/10
-                      bg-white/5
+                      border border-fg/10
+                      bg-fg/5
                       px-5 py-4
-                      text-white/70
+                      text-fg/70
                     "
                                 >
 
@@ -453,9 +453,9 @@ export default function CalendarTaskModal({
                           w-full
                           bg-transparent
                           outline-none
-                          font-bold
+                          font-semibold
                           text-lg
-                          text-white
+                          text-fg
                         "
                                     />
 
@@ -496,19 +496,19 @@ export default function CalendarTaskModal({
                                     className="
                     w-full
                     rounded-2xl
-                    bg-white/5
-                    border border-white/10
+                    bg-fg/5
+                    border border-fg/10
                     px-5 py-4
-                    text-white
+                    text-fg
                     outline-none
-                    placeholder:text-white/30
-                    focus:border-fuchsia-500/50
+                    placeholder:text-fg/30
+                    focus:border-accent/50
                   "
                                 />
 
                                 <div className="flex flex-col gap-3">
 
-                                    <div className="text-xs uppercase tracking-widest text-white/40 font-bold">
+                                    <div className="text-xs uppercase tracking-widest text-fg/40 font-semibold">
                                         Platform
                                     </div>
 
@@ -525,14 +525,14 @@ export default function CalendarTaskModal({
                         w-full
                         appearance-none
                         rounded-2xl
-                        border border-white/10
-                        bg-white/5
+                        border border-fg/10
+                        bg-fg/5
                         px-5 py-4 pr-14
-                        text-white
+                        text-fg
                         outline-none
                         transition-all
-                        focus:border-fuchsia-500/50
-                        focus:bg-white/[0.07]
+                        focus:border-accent/50
+                        focus:bg-fg/[0.07]
                       "
                                         >
                                             {platforms.map(
@@ -544,7 +544,7 @@ export default function CalendarTaskModal({
                                                         value={
                                                             platform.value
                                                         }
-                                                        className="text-black"
+                                                        className="text-canvas"
                                                     >
                                                         {
                                                             platform.label
@@ -569,7 +569,7 @@ export default function CalendarTaskModal({
                           w-8 h-8
                           rounded-lg
                           flex items-center justify-center
-                          text-white
+                          text-fg
                         "
                                                 style={{
                                                     backgroundColor:
@@ -597,7 +597,7 @@ export default function CalendarTaskModal({
                         right-5
                         top-1/2
                         -translate-y-1/2
-                        text-white/40
+                        text-fg/40
                         pointer-events-none
                       "
                                         >
@@ -619,12 +619,12 @@ export default function CalendarTaskModal({
                                     className="
                     w-full
                     rounded-2xl
-                    bg-white/5
-                    border border-white/10
+                    bg-fg/5
+                    border border-fg/10
                     px-5 py-4
-                    text-white
+                    text-fg
                     outline-none
-                    focus:border-cyan-500/50
+                    focus:border-accent/50
                   "
                                 />
 
@@ -635,11 +635,11 @@ export default function CalendarTaskModal({
                                         className="
                       h-14
                       rounded-2xl
-                      bg-gradient-to-r
-                      from-fuchsia-500
-                      to-cyan-500
-                      font-bold
-                      text-white
+                      bg-fg text-canvas hover:bg-fg/85
+                      
+                      
+                      font-semibold
+                      
                       hover:scale-[1.01]
                       transition-all
                     "
@@ -662,7 +662,7 @@ export default function CalendarTaskModal({
                         rounded-2xl
                         bg-red-500/20
                         hover:bg-red-500/30
-                        font-bold
+                        font-semibold
                         text-red-300
                         transition-all
                       "

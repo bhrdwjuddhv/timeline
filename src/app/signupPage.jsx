@@ -214,7 +214,7 @@ export default function SignupPage() {
             relative
             min-h-screen
             overflow-hidden
-            bg-[#050816]
+            bg-canvas
         "
         >
 
@@ -251,7 +251,7 @@ export default function SignupPage() {
 
                     rounded-full
 
-                    bg-fuchsia-500/20
+                    bg-accent/20
 
                     blur-[150px]
                 "
@@ -268,7 +268,7 @@ export default function SignupPage() {
 
                     rounded-full
 
-                    bg-cyan-500/20
+                    bg-accent/20
 
                     blur-[150px]
                 "
@@ -303,12 +303,12 @@ export default function SignupPage() {
 
                     overflow-hidden
 
-                    rounded-[42px]
+                    rounded-2xl
 
                     border
-                    border-white/10
+                    border-fg/10
 
-                    bg-white/[0.03]
+                    bg-fg/[0.03]
 
                     backdrop-blur-3xl
 
@@ -337,9 +337,9 @@ export default function SignupPage() {
                             absolute
                             inset-0
 
-                            bg-gradient-to-br
-                            from-fuchsia-500/10
-                            to-cyan-500/10
+                            
+                            
+                            
                         "
                         />
 
@@ -365,12 +365,12 @@ export default function SignupPage() {
                                     w-20
                                     h-20
 
-                                    rounded-[28px]
+                                    rounded-2xl
 
                                     overflow-hidden
 
                                     shadow-2xl
-                                    shadow-fuchsia-500/30
+                                    
                                 "
                                 >
 
@@ -387,9 +387,9 @@ export default function SignupPage() {
                                     <div
                                         className="
                                         text-5xl
-                                        font-black
+                                        font-medium
                                         tracking-tight
-                                        text-white
+                                        text-fg
                                     "
                                     >
                                         Timeline
@@ -397,7 +397,7 @@ export default function SignupPage() {
 
                                     <div
                                         className="
-                                        text-white/50
+                                        text-fg/50
                                         mt-2
                                     "
                                     >
@@ -421,12 +421,12 @@ export default function SignupPage() {
                                     rounded-full
 
                                     border
-                                    border-white/10
+                                    border-fg/10
 
-                                    bg-white/[0.03]
+                                    bg-fg/[0.03]
 
                                     text-sm
-                                    text-white/70
+                                    text-fg/70
                                 "
                                 >
 
@@ -440,23 +440,23 @@ export default function SignupPage() {
                                     mt-10
 
                                     text-6xl
-                                    font-black
+                                    font-medium
                                     leading-[0.95]
                                     tracking-tight
 
-                                    text-white
+                                    text-fg
                                 "
                                 >
 
                                     Build
                                     <span
                                         className="
-                                        bg-gradient-to-r
-                                        from-fuchsia-400
-                                        to-cyan-300
+                                        text-fg/40
+                                        
+                                        
 
-                                        bg-clip-text
-                                        text-transparent
+                                        
+                                        
                                     "
                                     >
                                     {" "}visual systems
@@ -474,7 +474,7 @@ export default function SignupPage() {
                                     text-xl
                                     leading-9
 
-                                    text-white/60
+                                    text-fg/60
 
                                     max-w-xl
                                 "
@@ -531,12 +531,12 @@ export default function SignupPage() {
                                     key={item.label}
 
                                     className="
-                                    rounded-3xl
+                                    rounded-2xl
 
                                     border
-                                    border-white/10
+                                    border-fg/10
 
-                                    bg-white/[0.03]
+                                    bg-fg/[0.03]
 
                                     p-5
                                 "
@@ -553,12 +553,12 @@ export default function SignupPage() {
                                         items-center
                                         justify-center
 
-                                        text-white
+                                        bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
                                         text-lg
 
-                                        bg-gradient-to-br
-                                        from-fuchsia-500
-                                        to-cyan-400
+                                        
+                                        
+                                        
                                     "
                                     >
 
@@ -569,7 +569,7 @@ export default function SignupPage() {
                                     <div
                                         className="
                                         mt-4
-                                        text-white/80
+                                        text-fg/80
                                         font-semibold
                                     "
                                     >
@@ -594,9 +594,9 @@ export default function SignupPage() {
                             <h2
                                 className="
                                 text-5xl
-                                font-black
+                                font-medium
                                 tracking-tight
-                                text-white
+                                text-fg
                             "
                             >
                                 Create Account
@@ -609,7 +609,7 @@ export default function SignupPage() {
                                 text-lg
                                 leading-8
 
-                                text-white/60
+                                text-fg/60
                             "
                             >
                                 Start building immersive
@@ -662,11 +662,11 @@ export default function SignupPage() {
                             rounded-2xl
 
                             border
-                            border-white/10
+                            border-fg/10
 
-                            bg-white/[0.03]
+                            bg-fg/[0.03]
 
-                            hover:bg-white/[0.06]
+                            hover:bg-fg/[0.06]
                             hover:scale-[1.02]
 
                             transition-all
@@ -680,7 +680,7 @@ export default function SignupPage() {
 
                                 rounded-full
 
-                                bg-white
+                                bg-fg
 
                                 flex
                                 items-center
@@ -688,13 +688,13 @@ export default function SignupPage() {
                             "
                             >
 
-                                <i className="bi bi-google text-black"></i>
+                                <i className="bi bi-google text-canvas"></i>
 
                             </div>
 
                             <span
                                 className="
-                                text-white
+                                text-fg
                                 font-semibold
                                 text-lg
                             "
@@ -714,7 +714,7 @@ export default function SignupPage() {
                         "
                         >
 
-                            <div className="flex-1 h-px bg-white/10"></div>
+                            <div className="flex-1 h-px bg-fg/10"></div>
 
                             <span
                                 className="
@@ -722,13 +722,13 @@ export default function SignupPage() {
                                 uppercase
                                 tracking-[0.25em]
 
-                                text-white/40
+                                text-fg/40
                             "
                             >
                             OR
                         </span>
 
-                            <div className="flex-1 h-px bg-white/10"></div>
+                            <div className="flex-1 h-px bg-fg/10"></div>
                         </div>
 
                         {/* FORM */}
@@ -831,7 +831,7 @@ export default function SignupPage() {
                                         w-5
                                         h-5
                                         rounded
-                                        accent-fuchsia-500
+                                        accent-accent
                                         shrink-0
                                         cursor-pointer
                                     "
@@ -846,7 +846,7 @@ export default function SignupPage() {
                                     className="
                                         text-sm
                                         leading-6
-                                        text-white/60
+                                        text-fg/60
                                         cursor-pointer
                                     "
                                 >
@@ -855,7 +855,7 @@ export default function SignupPage() {
                                         to="/terms"
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="text-fuchsia-400 hover:text-fuchsia-300 font-semibold transition-colors"
+                                        className="text-accent hover:text-accent font-semibold transition-colors"
                                     >
                                         Terms of Use
                                     </Link>{" "}
@@ -864,7 +864,7 @@ export default function SignupPage() {
                                         to="/privacy"
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="text-fuchsia-400 hover:text-fuchsia-300 font-semibold transition-colors"
+                                        className="text-accent hover:text-accent font-semibold transition-colors"
                                     >
                                         Privacy Policy
                                     </Link>
@@ -902,7 +902,7 @@ export default function SignupPage() {
 
                             text-center
 
-                            text-white/50
+                            text-fg/50
                         "
                         >
 
@@ -912,8 +912,8 @@ export default function SignupPage() {
                                 to="/login"
 
                                 className="
-                                text-fuchsia-400
-                                hover:text-fuchsia-300
+                                text-accent
+                                hover:text-accent
 
                                 font-semibold
                             "

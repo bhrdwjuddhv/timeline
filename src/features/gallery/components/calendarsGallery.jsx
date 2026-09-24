@@ -293,7 +293,7 @@ export default function CalendarsGallery() {
             rounded-full
             blur-[140px]
 
-            bg-fuchsia-500/10
+            bg-accent/10
           "
                 />
 
@@ -324,7 +324,7 @@ export default function CalendarsGallery() {
             rounded-full
             blur-[140px]
 
-            bg-cyan-500/10
+            bg-accent/10
           "
                 />
             </div>
@@ -356,7 +356,7 @@ export default function CalendarsGallery() {
             ${
                         isDark
                             ? "border-white/10 bg-white/5 text-white/60"
-                            : "border-black/5 bg-white/60 text-slate-600"
+                            : "border-black/5 bg-white/60 text-zinc-600"
                     }
           `}
                 >
@@ -370,13 +370,13 @@ export default function CalendarsGallery() {
                 <h1
                     className={`
             text-5xl
-            font-black
+            font-medium
             tracking-tight
 
             ${
                         isDark
                             ? "text-white"
-                            : "text-slate-900"
+                            : "text-zinc-900"
                     }
           `}
                 >
@@ -394,7 +394,7 @@ export default function CalendarsGallery() {
             ${
                         isDark
                             ? "text-white/60"
-                            : "text-slate-600"
+                            : "text-zinc-600"
                     }
           `}
                 >
@@ -456,12 +456,12 @@ export default function CalendarsGallery() {
                   items-center
                   justify-center
 
-                  text-white
+                  bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
                   text-lg
 
-                  bg-gradient-to-br
-                  from-fuchsia-500
-                  to-cyan-400
+                  
+                  
+                  
                 "
                             >
 
@@ -474,12 +474,12 @@ export default function CalendarsGallery() {
                                 <div
                                     className={`
                     text-2xl
-                    font-black
+                    font-medium
 
                     ${
                                         isDark
                                             ? "text-white"
-                                            : "text-slate-900"
+                                            : "text-zinc-900"
                                     }
                   `}
                                 >
@@ -493,7 +493,7 @@ export default function CalendarsGallery() {
                     ${
                                         isDark
                                             ? "text-white/45"
-                                            : "text-slate-500"
+                                            : "text-zinc-500"
                                     }
                   `}
                                 >
@@ -560,9 +560,9 @@ export default function CalendarsGallery() {
                   blur-3xl
                   opacity-50
 
-                  bg-gradient-to-br
-                  from-fuchsia-500
-                  to-cyan-400
+                  bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                  
+                  
                 "
                             />
 
@@ -574,7 +574,7 @@ export default function CalendarsGallery() {
                   w-24
                   h-24
 
-                  rounded-[32px]
+                  rounded-2xl
 
                   flex
                   items-center
@@ -587,7 +587,7 @@ export default function CalendarsGallery() {
                   ${
                                     isDark
                                         ? "bg-white/10 text-white"
-                                        : "bg-white text-slate-900"
+                                        : "bg-white text-zinc-900"
                                 }
                 `}
                             >
@@ -600,14 +600,14 @@ export default function CalendarsGallery() {
                         <h2
                             className={`
                 text-4xl
-                font-black
+                font-medium
                 tracking-tight
                 mb-5
 
                 ${
                                 isDark
                                     ? "text-white"
-                                    : "text-slate-900"
+                                    : "text-zinc-900"
                             }
               `}
                         >
@@ -624,7 +624,7 @@ export default function CalendarsGallery() {
                 ${
                                 isDark
                                     ? "text-white/55"
-                                    : "text-slate-600"
+                                    : "text-zinc-600"
                             }
               `}
                         >
@@ -656,18 +656,18 @@ export default function CalendarsGallery() {
 
                 rounded-2xl
 
-                font-bold
+                font-semibold
                 text-lg
 
-                bg-gradient-to-r
-                from-fuchsia-500
-                via-pink-500
-                to-cyan-400
+                bg-fg text-canvas hover:bg-fg/85
+                
+                
+                
 
-                text-white
+                
 
                 shadow-2xl
-                shadow-fuchsia-500/20
+                
               "
                         >
 
@@ -712,7 +712,7 @@ export default function CalendarsGallery() {
 
                 min-h-[320px]
 
-                rounded-[32px]
+                rounded-2xl
 
                 border-2
                 border-dashed
@@ -729,8 +729,8 @@ export default function CalendarsGallery() {
 
                 ${
                                 isDark
-                                    ? "border-white/15 bg-white/[0.03] hover:border-cyan-400 hover:bg-white/[0.05]"
-                                    : "border-black/10 bg-black/[0.02] hover:border-cyan-500 hover:bg-black/[0.04]"
+                                    ? "border-white/15 bg-white/[0.03] hover:border-accent hover:bg-white/[0.05]"
+                                    : "border-black/10 bg-black/[0.02] hover:border-accent hover:bg-black/[0.04]"
                             }
               `}
                         >
@@ -753,7 +753,7 @@ export default function CalendarsGallery() {
                   ${
                                     isDark
                                         ? "bg-white/10 text-white"
-                                        : "bg-white text-slate-900 shadow-lg"
+                                        : "bg-white text-zinc-900 shadow-lg"
                                 }
                 `}
                             >
@@ -765,13 +765,13 @@ export default function CalendarsGallery() {
                             <div
                                 className={`
                   text-2xl
-                  font-black
+                  font-medium
                   tracking-tight
 
                   ${
                                     isDark
                                         ? "text-white"
-                                        : "text-slate-900"
+                                        : "text-zinc-900"
                                 }
                 `}
                             >
@@ -786,7 +786,7 @@ export default function CalendarsGallery() {
                   ${
                                     isDark
                                         ? "text-white/45"
-                                        : "text-slate-500"
+                                        : "text-zinc-500"
                                 }
                 `}
                             >
@@ -827,7 +827,7 @@ export default function CalendarsGallery() {
 
                         cursor-pointer
 
-                        rounded-[32px]
+                        rounded-2xl
 
                         border
 
@@ -865,9 +865,9 @@ export default function CalendarsGallery() {
                           transition-opacity
                           duration-700
 
-                          bg-gradient-to-br
-                          from-fuchsia-500/20
-                          to-cyan-400/20
+                          bg-accent/10
+                          
+                          
                         "
                                             />
 
@@ -880,21 +880,21 @@ export default function CalendarsGallery() {
                               w-16
                               h-16
 
-                              rounded-3xl
+                              rounded-2xl
 
                               flex
                               items-center
                               justify-center
 
-                              text-white
+                              bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
                               text-2xl
 
                               shadow-xl
 
-                              bg-gradient-to-br
-                              from-fuchsia-500
-                              via-pink-500
-                              to-cyan-400
+                              
+                              
+                              
+                              
                             "
                                                     >
 
@@ -944,7 +944,7 @@ export default function CalendarsGallery() {
                                 ${
                                                                 isDark
                                                                     ? "bg-white/10 hover:bg-white/20 text-white"
-                                                                    : "bg-black/5 hover:bg-black/10 text-slate-700"
+                                                                    : "bg-black/5 hover:bg-black/10 text-zinc-700"
                                                             }
                               `}
                                                         >
@@ -991,13 +991,13 @@ export default function CalendarsGallery() {
                                                 <h3
                                                     className={`
                             text-2xl
-                            font-black
+                            font-medium
                             tracking-tight
 
                             ${
                                                         isDark
                                                             ? "text-white"
-                                                            : "text-slate-900"
+                                                            : "text-zinc-900"
                                                     }
                           `}
                                                 >
@@ -1013,7 +1013,7 @@ export default function CalendarsGallery() {
                             ${
                                                         isDark
                                                             ? "text-white/55"
-                                                            : "text-slate-600"
+                                                            : "text-zinc-600"
                                                     }
                           `}
                                                 >
@@ -1039,7 +1039,7 @@ export default function CalendarsGallery() {
                               ${
                                                             isDark
                                                                 ? "text-white/45"
-                                                                : "text-slate-500"
+                                                                : "text-zinc-500"
                                                         }
                             `}
                                                     >
@@ -1056,7 +1056,7 @@ export default function CalendarsGallery() {
                               ${
                                                             isDark
                                                                 ? "text-white/35"
-                                                                : "text-slate-400"
+                                                                : "text-zinc-400"
                                                         }
                             `}
                                                     >

@@ -6,6 +6,19 @@
     <link rel="icon" type="image/webp" sizes="64x64" href="/favicons/favicon64x64.webp" />
     <link rel="apple-touch-icon" href="/favicons/appleTouchIcon.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // Apply the saved theme before first paint (ThemeProvider takes over after mount).
+      try {
+        document.documentElement.classList.add(
+          localStorage.getItem("timeline_theme") === "light" ? "light" : "dark"
+        );
+      } catch {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
     <title>Timeline</title>
   </head>
   <body>

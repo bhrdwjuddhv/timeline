@@ -23,8 +23,7 @@ function Select(
                         text-sm
                         font-semibold
                         tracking-wide
-                        text-zinc-700
-                        dark:text-white/70
+                        text-fg/70
                     "
                 >
                     {label}
@@ -41,25 +40,16 @@ function Select(
                         appearance-none
                         px-5
                         py-4
-                        rounded-2xl
+                        rounded-xl
                         border
-                        border-black/5
-                        dark:border-white/10
-                        bg-white/60
-                        dark:bg-white/5
-                        backdrop-blur-2xl
-                        text-zinc-900
-                        dark:text-white
+                        border-fg/10 bg-fg/[0.03] text-fg
                         outline-none
                         transition-all
                         duration-300
-                        focus:border-fuchsia-400/50
+                        focus:border-accent/50
                         focus:ring-4
-                        focus:ring-fuchsia-500/10
-                        focus:bg-white/80
-                        dark:focus:bg-white/10
-                        shadow-lg
-                        hover:border-fuchsia-400/20
+                        focus:ring-accent/10
+                        hover:border-fg/20
                         ${className}
                     `}
                     {...props}
@@ -68,7 +58,7 @@ function Select(
                         <option
                             key={option.value || option}
                             value={option.value || option}
-                            className="bg-[#0b1020] text-white"
+                            className="bg-surface text-fg"
                         >
                             {option.label || option}
                         </option>
@@ -83,8 +73,7 @@ function Select(
                         right-4
                         top-1/2
                         -translate-y-1/2
-                        text-zinc-500
-                        dark:text-white/40
+                        text-fg/40
                     "
                 >
                     <i className="bi bi-chevron-down"></i>

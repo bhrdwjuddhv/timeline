@@ -21,7 +21,7 @@ export default function CreateCalendarModal({
     name: "",
     theme: "default",
     icon: "bi-calendar3",
-    color: "#d946ef",
+    color: "#00C3C9",
     description: "",
   });
 
@@ -31,7 +31,7 @@ export default function CreateCalendarModal({
     {
       value: "default",
       label: "Default",
-      color: "#d946ef",
+      color: "#00C3C9",
     },
     {
       value: "ocean",
@@ -105,7 +105,7 @@ export default function CreateCalendarModal({
         name: "",
         theme: "default",
         icon: "bi-calendar3",
-        color: "#d946ef",
+        color: "#00C3C9",
         description: "",
       });
 
@@ -179,21 +179,21 @@ export default function CreateCalendarModal({
                 overflow-hidden
                 w-full
                 max-w-2xl
-                rounded-[36px]
+                rounded-2xl
                 border
                 shadow-2xl
                 backdrop-blur-3xl
                 p-8
                 ${
                           isDark
-                              ? "border-white/10 bg-slate-900/80"
+                              ? "border-white/10 bg-zinc-900/80"
                               : "border-black/10 bg-white/80"
                       }
               `}
                   >
 
                     {/* GLOW */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-fuchsia-500/5 via-transparent to-cyan-500/5 pointer-events-none"></div>
+                    <div className="absolute inset-0     pointer-events-none"></div>
 
                     {/* HEADER */}
                     <div className="relative flex items-start justify-between mb-8">
@@ -204,16 +204,16 @@ export default function CreateCalendarModal({
                             className="
                       w-16
                       h-16
-                      rounded-3xl
-                      bg-gradient-to-br
-                      from-fuchsia-500
-                      to-cyan-400
+                      rounded-2xl
+                      bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                      
+                      
                       flex
                       items-center
                       justify-center
-                      text-white
+                      
                       shadow-2xl
-                      shadow-fuchsia-500/20
+                      
                       mb-5
                     "
                         >
@@ -223,12 +223,12 @@ export default function CreateCalendarModal({
                         <h2
                             className={`
                       text-4xl
-                      font-black
+                      font-medium
                       tracking-tight
                       ${
                                 isDark
                                     ? "text-white"
-                                    : "text-slate-900"
+                                    : "text-zinc-900"
                             }
                     `}
                         >
@@ -243,7 +243,7 @@ export default function CreateCalendarModal({
                       ${
                                 isDark
                                     ? "text-white/50"
-                                    : "text-slate-500"
+                                    : "text-zinc-500"
                             }
                     `}
                         >
@@ -266,7 +266,7 @@ export default function CreateCalendarModal({
                     ${
                               isDark
                                   ? "hover:bg-white/10 text-white/60"
-                                  : "hover:bg-black/5 text-slate-600"
+                                  : "hover:bg-black/5 text-zinc-600"
                           }
                   `}
                       >
@@ -292,7 +292,7 @@ export default function CreateCalendarModal({
                       ${
                                 isDark
                                     ? "text-white/70"
-                                    : "text-slate-700"
+                                    : "text-zinc-700"
                             }
                     `}
                         >
@@ -321,8 +321,8 @@ export default function CreateCalendarModal({
                       outline-none
                       ${
                                 isDark
-                                    ? "border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-fuchsia-400/50 focus:bg-white/10"
-                                    : "border-black/10 bg-black/[0.03] text-slate-900 placeholder-slate-400 focus:border-fuchsia-400 focus:bg-white"
+                                    ? "border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-accent/50 focus:bg-white/10"
+                                    : "border-black/10 bg-black/[0.03] text-zinc-900 placeholder-zinc-400 focus:border-accent focus:bg-white"
                             }
                     `}
                         />
@@ -340,7 +340,7 @@ export default function CreateCalendarModal({
                       ${
                                 isDark
                                     ? "text-white/70"
-                                    : "text-slate-700"
+                                    : "text-zinc-700"
                             }
                     `}
                         >
@@ -369,8 +369,8 @@ export default function CreateCalendarModal({
                       outline-none
                       ${
                                 isDark
-                                    ? "border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-cyan-400/50 focus:bg-white/10"
-                                    : "border-black/10 bg-black/[0.03] text-slate-900 placeholder-slate-400 focus:border-cyan-400 focus:bg-white"
+                                    ? "border-white/10 bg-white/5 text-white placeholder-white/30 focus:border-accent/50 focus:bg-white/10"
+                                    : "border-black/10 bg-black/[0.03] text-zinc-900 placeholder-zinc-400 focus:border-accent focus:bg-white"
                             }
                     `}
                         />
@@ -391,7 +391,7 @@ export default function CreateCalendarModal({
                         ${
                                   isDark
                                       ? "text-white/70"
-                                      : "text-slate-700"
+                                      : "text-zinc-700"
                               }
                       `}
                           >
@@ -447,7 +447,7 @@ export default function CreateCalendarModal({
                               ${
                                           isDark
                                               ? "text-white"
-                                              : "text-slate-900"
+                                              : "text-zinc-900"
                                       }
                             `}
                                   >
@@ -470,7 +470,7 @@ export default function CreateCalendarModal({
                         ${
                                   isDark
                                       ? "text-white/70"
-                                      : "text-slate-700"
+                                      : "text-zinc-700"
                               }
                       `}
                           >
@@ -499,10 +499,10 @@ export default function CreateCalendarModal({
                             duration-300
                             ${
                                         formData.icon === icon
-                                            ? "bg-gradient-to-br from-fuchsia-500 to-cyan-400 text-white shadow-lg shadow-fuchsia-500/20 scale-105"
+                                            ? "bg-accent/10 text-accent ring-1 ring-inset ring-accent/40"
                                             : isDark
                                                 ? "bg-white/5 hover:bg-white/10 text-white/70"
-                                                : "bg-black/[0.03] hover:bg-black/[0.06] text-slate-700"
+                                                : "bg-black/[0.03] hover:bg-black/[0.06] text-zinc-700"
                                     }
                           `}
                                 >
@@ -530,7 +530,7 @@ export default function CreateCalendarModal({
                       ${
                                 isDark
                                     ? "bg-white/5 hover:bg-white/10 text-white"
-                                    : "bg-black/[0.04] hover:bg-black/[0.08] text-slate-900"
+                                    : "bg-black/[0.04] hover:bg-black/[0.08] text-zinc-900"
                             }
                     `}
                         >
@@ -549,16 +549,16 @@ export default function CreateCalendarModal({
                       py-4
                       rounded-2xl
                       font-semibold
-                      text-white
-                      bg-gradient-to-r
-                      from-fuchsia-500
-                      via-pink-500
-                      to-cyan-400
+                      bg-fg text-canvas hover:bg-fg/85
+                      
+                      
+                      
+                      
                       hover:scale-[1.02]
                       transition-all
                       duration-300
                       shadow-2xl
-                      shadow-fuchsia-500/20
+                      
                       disabled:opacity-50
                       disabled:cursor-not-allowed
                     "

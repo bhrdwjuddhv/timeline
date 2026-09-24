@@ -146,7 +146,7 @@ export default function Box({
                     className="
                 calendar-task-title
 
-                font-bold text-sm
+                font-semibold text-sm
 
                 truncate
               "
@@ -266,7 +266,7 @@ export default function Box({
               className={`
             calendar-task-title
 
-            font-bold
+            font-semibold
 
             text-lg
             md:text-base

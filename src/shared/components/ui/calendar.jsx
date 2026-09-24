@@ -401,14 +401,14 @@ export default memo(function Calendar({
                 className={`
           relative isolate
           w-full
-          rounded-[36px]
+          rounded-2xl
           border
           p-5 xl:p-8
           overflow-hidden
 
-          ${theme.card || "bg-[#0f172a]"}
-          ${theme.border || "border-white/10"}
-          ${theme.text || "text-white"}
+          ${theme.card || "bg-surface"}
+          ${theme.border || "border-fg/10"}
+          ${theme.text || "text-fg"}
         `}
             >
                 {/* HEADER */}
@@ -419,8 +419,8 @@ export default memo(function Calendar({
                             className="
                 w-14 h-14
                 rounded-2xl hover:cursor-pointer
-                border border-white/10
-                bg-white/5 hover:bg-white/10
+                border border-fg/10
+                bg-fg/5 hover:bg-fg/10
                 transition-all
                 flex items-center justify-center
               "
@@ -433,8 +433,8 @@ export default memo(function Calendar({
                             className="
                 w-14 h-14
                 rounded-2xl hover:cursor-pointer
-                border border-white/10
-                bg-white/5 hover:bg-white/10
+                border border-fg/10
+                bg-fg/5 hover:bg-fg/10
                 transition-all
                 flex items-center justify-center
               "
@@ -443,7 +443,7 @@ export default memo(function Calendar({
                         </button>
                     </div>
 
-                    <h1 className="text-5xl font-black tracking-tight">
+                    <h1 className="text-5xl font-medium tracking-tight">
                         {monthNames[month]} {year}
                     </h1>
 
@@ -452,8 +452,8 @@ export default memo(function Calendar({
                             className="
                 w-14 h-14
                 rounded-2xl
-                border border-white/10
-                bg-white/5 hover:cursor-pointer
+                border border-fg/10
+                bg-fg/5 hover:cursor-pointer
                 flex items-center justify-center
               "
                         >
@@ -465,8 +465,8 @@ export default memo(function Calendar({
                             className="
                 w-14 h-14
                 rounded-2xl
-                border border-white/10
-                bg-white/5 hover:cursor-pointer hover:bg-white/10
+                border border-fg/10
+                bg-fg/5 hover:cursor-pointer hover:bg-fg/10
                 transition-all
                 flex items-center justify-center
               "
@@ -483,7 +483,7 @@ export default memo(function Calendar({
                             key={day}
                             className="
                 text-center text-sm
-                font-black opacity-60 tracking-widest
+                font-medium opacity-60 tracking-widest
               "
                         >
                             {day}
@@ -532,7 +532,7 @@ export default memo(function Calendar({
                                 className={`
                     group
                     relative
-                    rounded-3xl
+                    rounded-2xl
                     border
                     overflow-hidden
                     p-3
@@ -547,13 +547,13 @@ export default memo(function Calendar({
 
                     ${
                         isToday
-                            ? "border-fuchsia-500/50 shadow-[0_0_30px_rgba(217,70,239,0.2)]"
-                            : "border-white/10"
+                            ? "border-accent/50 shadow-[0_0_30px_rgba(0,195,201,0.2)]"
+                            : "border-fg/10"
                     }
 
-                    ${draggedTask ? "hover:border-cyan-400/50" : ""}
+                    ${draggedTask ? "hover:border-accent/50" : ""}
 
-                    ${theme.cell || "bg-white/[0.03]"}
+                    ${theme.cell || "bg-fg/[0.03]"}
                   `}
                             >
                                 {/* ADD TASK BUTTON */}
@@ -569,7 +569,7 @@ export default memo(function Calendar({
                         absolute top-3 left-3
                         w-9 h-9
                         rounded-xl
-                        bg-white/10 hover:bg-white/20
+                        bg-fg/10 hover:bg-fg/20
                         hidden lg:flex opacity-0 hover:cursor-pointer
                         group-hover:opacity-100
                         transition-all
@@ -584,10 +584,10 @@ export default memo(function Calendar({
                                 <div className="flex justify-end mb-2">
                                     <div
                                         className={`
-                        text-sm font-bold
+                        text-sm font-semibold
                         ${
                             isToday
-                                ? "bg-fuchsia-500 text-white w-8 h-8 rounded-full flex items-center justify-center"
+                                ? "bg-accent text-canvas w-8 h-8 rounded-full flex items-center justify-center"
                                 : ""
                         }
                       `}

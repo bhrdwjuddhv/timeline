@@ -238,9 +238,9 @@ export default function PersonalCalendarPage() {
               absolute
               -inset-40
 
-              bg-gradient-to-tr
-              from-fuchsia-500/20
-              to-cyan-500/20
+              bg-accent/10
+              
+              
 
               blur-[120px]
 
@@ -267,7 +267,7 @@ export default function PersonalCalendarPage() {
               w-28
               h-28
 
-              rounded-[36px]
+              rounded-2xl
 
               flex
               items-center
@@ -277,15 +277,15 @@ export default function PersonalCalendarPage() {
 
               mb-10
 
-              bg-gradient-to-br
-              from-fuchsia-500
-              via-pink-500
-              to-cyan-400
+              bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+              
+              
+              
 
-              text-white
+              
 
               shadow-2xl
-              shadow-fuchsia-500/20
+              
             "
                     >
 
@@ -297,14 +297,14 @@ export default function PersonalCalendarPage() {
                     <h2
                         className={`
               text-5xl
-              font-black
+              font-medium
               tracking-tight
               mb-5
 
               ${
                             isDark
                                 ? "text-white"
-                                : "text-slate-900"
+                                : "text-zinc-900"
                         }
             `}
                     >
@@ -322,7 +322,7 @@ export default function PersonalCalendarPage() {
               ${
                             isDark
                                 ? "text-white/55"
-                                : "text-slate-600"
+                                : "text-zinc-600"
                         }
             `}
                     >
@@ -356,18 +356,18 @@ export default function PersonalCalendarPage() {
 
               rounded-2xl
 
-              font-bold
+              font-semibold
               text-lg
 
-              bg-gradient-to-r
-              from-fuchsia-500
-              via-pink-500
-              to-cyan-400
+              bg-fg text-canvas hover:bg-fg/85
+              
+              
+              
 
-              text-white
+              
 
               shadow-2xl
-              shadow-fuchsia-500/20
+              
             "
                     >
 
@@ -459,7 +459,7 @@ export default function PersonalCalendarPage() {
 
             ${
                         selectedTheme?.accent ||
-                        "bg-fuchsia-500"
+                        "bg-accent"
                     }
           `}
                 />
@@ -491,7 +491,7 @@ export default function PersonalCalendarPage() {
             rounded-full
             blur-[130px]
 
-            bg-cyan-500/20
+            bg-accent/20
           "
                 />
             </div>
@@ -552,28 +552,28 @@ export default function PersonalCalendarPage() {
                         label: "Total Tasks",
                         value: stats.total,
                         icon: "bi-grid",
-                        glow: "from-fuchsia-500 to-pink-500",
+                        glow: "bg-accent/10 text-accent ring-accent/20",
                     },
 
                     {
                         label: "Completed",
                         value: stats.completed,
                         icon: "bi-check-circle-fill",
-                        glow: "from-emerald-500 to-green-400",
+                        glow: "bg-emerald-500/10 text-emerald-500 ring-emerald-500/20",
                     },
 
                     {
                         label: "Pending",
                         value: stats.pending,
                         icon: "bi-hourglass-split",
-                        glow: "from-amber-400 to-orange-500",
+                        glow: "bg-amber-500/10 text-amber-500 ring-amber-500/20",
                     },
 
                     {
                         label: "Workspaces",
                         value: calendars.length,
                         icon: "bi-collection-fill",
-                        glow: "from-cyan-400 to-blue-500",
+                        glow: "bg-accent/10 text-accent ring-accent/20",
                     },
                 ].map((card) => (
 
@@ -589,7 +589,7 @@ export default function PersonalCalendarPage() {
               relative
               overflow-hidden
 
-              rounded-[28px]
+              rounded-2xl
               border
 
               p-6
@@ -603,19 +603,6 @@ export default function PersonalCalendarPage() {
                         }
             `}
                     >
-
-                        {/* GLOW */}
-                        <div
-                            className={`
-                absolute
-                inset-0
-                opacity-10
-                blur-3xl
-
-                bg-gradient-to-br
-                ${card.glow}
-              `}
-                        />
 
                         <div className="relative">
 
@@ -631,12 +618,12 @@ export default function PersonalCalendarPage() {
                   items-center
                   justify-center
 
-                  text-white
                   text-2xl
 
                   mb-5
 
-                  bg-gradient-to-br
+                  ring-1
+                  ring-inset
                   ${card.glow}
                 `}
                             >
@@ -649,13 +636,13 @@ export default function PersonalCalendarPage() {
                             <div
                                 className={`
                   text-4xl
-                  font-black
+                  font-medium
                   tracking-tight
 
                   ${
                                     isDark
                                         ? "text-white"
-                                        : "text-slate-900"
+                                        : "text-zinc-900"
                                 }
                 `}
                             >
@@ -671,7 +658,7 @@ export default function PersonalCalendarPage() {
                   ${
                                     isDark
                                         ? "text-white/45"
-                                        : "text-slate-500"
+                                        : "text-zinc-500"
                                 }
                 `}
                             >

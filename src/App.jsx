@@ -152,20 +152,20 @@ export default function App() {
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-[#050816] overflow-hidden relative">
+            <div className="min-h-screen flex items-center justify-center bg-canvas overflow-hidden relative">
 
-                <div className="absolute w-[500px] h-[500px] rounded-full bg-fuchsia-500/20 blur-[120px]" />
+                <div className="absolute w-[500px] h-[500px] rounded-full bg-accent/20 blur-[120px]" />
 
                 <div className="relative z-10 flex flex-col items-center">
-                    <div className="w-24 h-24 rounded-[32px] bg-gradient-to-br from-fuchsia-500 via-pink-500 to-cyan-400 flex items-center justify-center shadow-2xl shadow-fuchsia-500/30 animate-pulse">
-                        <i className="bi bi-stars text-white text-4xl"></i>
+                    <div className="w-24 h-24 rounded-2xl bg-accent/10 text-accent ring-1 ring-inset ring-accent/20    flex items-center justify-center shadow-2xl  animate-pulse">
+                        <i className="bi bi-stars text-4xl"></i>
                     </div>
 
-                    <h1 className="mt-8 text-4xl font-black tracking-tight text-white">
+                    <h1 className="mt-8 text-4xl font-medium tracking-tight text-fg">
                         Timeline
                     </h1>
 
-                    <p className="mt-3 text-white/50">
+                    <p className="mt-3 text-fg/50">
                         Restoring your workspace...
                     </p>
                 </div>

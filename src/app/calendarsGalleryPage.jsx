@@ -92,27 +92,27 @@ export default function CalendarsGalleryPage() {
                 <motion.div
                     animate={{ scale: [1, 1.08, 1], opacity: [0.25, 0.45, 0.25], x: [0, 30, 0], y: [0, -20, 0] }}
                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className={`absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full blur-[120px] ${isDark ? "bg-fuchsia-500/10" : "bg-fuchsia-500/5"}`}
+                    className={`absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full blur-[120px] ${isDark ? "bg-accent/10" : "bg-accent/5"}`}
                 />
                 <motion.div
                     animate={{ scale: [1, 1.1, 1], opacity: [0.2, 0.35, 0.2], x: [0, -40, 0], y: [0, 40, 0] }}
                     transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-                    className={`absolute bottom-[0%] right-[-10%] w-[45%] h-[45%] rounded-full blur-[120px] ${isDark ? "bg-cyan-500/10" : "bg-cyan-500/5"}`}
+                    className={`absolute bottom-[0%] right-[-10%] w-[45%] h-[45%] rounded-full blur-[120px] ${isDark ? "bg-accent/10" : "bg-accent/5"}`}
                 />
             </div>
 
             {/* HEADER */}
             <div className="mb-14">
-                <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border mb-5 backdrop-blur-xl ${isDark ? "border-white/10 bg-white/5 text-white/60" : "border-black/5 bg-white/60 text-slate-600"}`}>
+                <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border mb-5 backdrop-blur-xl ${isDark ? "border-white/10 bg-white/5 text-white/60" : "border-black/5 bg-white/60 text-zinc-600"}`}>
                     <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
                     Synced creative workspaces
                 </div>
 
-                <h1 className={`text-5xl font-black tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
+                <h1 className={`text-5xl font-medium tracking-tight ${isDark ? "text-white" : "text-zinc-900"}`}>
                     Creative Workspaces
                 </h1>
 
-                <p className={`mt-4 text-lg max-w-2xl leading-8 ${isDark ? "text-white/60" : "text-slate-600"}`}>
+                <p className={`mt-4 text-lg max-w-2xl leading-8 ${isDark ? "text-white/60" : "text-zinc-600"}`}>
                     Organize campaigns, content systems, launches, and creative planning inside immersive visual calendars.
                 </p>
             </div>
@@ -125,17 +125,17 @@ export default function CalendarsGalleryPage() {
                         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                         className="relative w-36 h-36 flex items-center justify-center mb-10"
                     >
-                        <div className="absolute inset-0 rounded-full blur-3xl opacity-50 bg-gradient-to-br from-fuchsia-500 to-cyan-400" />
-                        <div className={`relative z-10 w-20 h-20 rounded-[28px] flex items-center justify-center text-4xl shadow-2xl ${isDark ? "bg-white/10 text-white" : "bg-white/70 text-slate-900"}`}>
+                        <div className="absolute inset-0 rounded-full blur-3xl opacity-50 bg-accent/10 text-accent ring-1 ring-inset ring-accent/20  " />
+                        <div className={`relative z-10 w-20 h-20 rounded-2xl flex items-center justify-center text-4xl shadow-2xl ${isDark ? "bg-white/10 text-white" : "bg-white/70 text-zinc-900"}`}>
                             <i className="bi bi-stars"></i>
                         </div>
                     </motion.div>
 
-                    <h2 className={`text-3xl font-black tracking-tight mb-4 ${isDark ? "text-white" : "text-slate-900"}`}>
+                    <h2 className={`text-3xl font-medium tracking-tight mb-4 ${isDark ? "text-white" : "text-zinc-900"}`}>
                         Your workspace is still empty
                     </h2>
 
-                    <p className={`max-w-lg text-lg leading-8 mb-10 ${isDark ? "text-white/55" : "text-slate-600"}`}>
+                    <p className={`max-w-lg text-lg leading-8 mb-10 ${isDark ? "text-white/55" : "text-zinc-600"}`}>
                         Start organizing your creative flow by creating your first cinematic planning workspace.
                     </p>
 
@@ -143,7 +143,7 @@ export default function CalendarsGalleryPage() {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => setShowCreateModal(true)}
-                        className="px-8 py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-fuchsia-500 via-pink-500 to-cyan-400 shadow-2xl shadow-fuchsia-500/20"
+                        className="px-8 py-4 rounded-2xl font-semibold bg-fg text-canvas hover:bg-fg/85     shadow-2xl "
                     >
                         <i className="bi bi-plus-lg mr-2"></i>
                         Create Workspace
@@ -158,12 +158,12 @@ export default function CalendarsGalleryPage() {
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={() => setShowCreateModal(true)}
-                        className={`relative min-h-[340px] rounded-[32px] border-2 border-dashed flex flex-col items-center justify-center p-10 transition-all duration-300 ${isDark ? "border-white/15 bg-white/[0.03] hover:border-cyan-400 hover:bg-white/[0.05]" : "border-black/10 bg-black/[0.02] hover:border-cyan-500 hover:bg-black/[0.04]"}`}
+                        className={`relative min-h-[340px] rounded-2xl border-2 border-dashed flex flex-col items-center justify-center p-10 transition-all duration-300 ${isDark ? "border-white/15 bg-white/[0.03] hover:border-accent hover:bg-white/[0.05]" : "border-black/10 bg-black/[0.02] hover:border-accent hover:bg-black/[0.04]"}`}
                     >
-                        <div className={`w-20 h-20 rounded-full flex items-center justify-center text-4xl mb-6 ${isDark ? "bg-white/10 text-white" : "bg-white text-slate-900 shadow-lg"}`}>
+                        <div className={`w-20 h-20 rounded-full flex items-center justify-center text-4xl mb-6 ${isDark ? "bg-white/10 text-white" : "bg-white text-zinc-900 shadow-lg"}`}>
                             <i className="bi bi-plus-lg"></i>
                         </div>
-                        <div className={`text-2xl font-black tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
+                        <div className={`text-2xl font-medium tracking-tight ${isDark ? "text-white" : "text-zinc-900"}`}>
                             Create Workspace
                         </div>
                     </motion.button>
@@ -177,25 +177,25 @@ export default function CalendarsGalleryPage() {
                                 key={calendar.id}
                                 whileHover={{ scale: 1.02, y: -4 }}
                                 onClick={() => handleOpenCalendar(calendar)}
-                                className={`group relative overflow-hidden cursor-pointer rounded-[32px] border backdrop-blur-2xl p-6 min-h-[340px] flex flex-col justify-between transition-all duration-300 ${isDark ? "border-white/10 bg-white/[0.03] hover:shadow-cyan-500/10" : "border-black/5 bg-white/80 hover:shadow-cyan-500/20"}`}
+                                className={`group relative overflow-hidden cursor-pointer rounded-2xl border backdrop-blur-2xl p-6 min-h-[340px] flex flex-col justify-between transition-all duration-300 ${isDark ? "border-white/10 bg-white/[0.03] hover:border-white/20" : "border-black/5 bg-white/80 hover:border-black/10"}`}
                             >
-                                <div className="absolute -inset-20 opacity-0 group-hover:opacity-100 blur-[80px] transition-opacity duration-700 bg-gradient-to-br from-fuchsia-500/20 to-cyan-400/20"></div>
+                                <div className="absolute -inset-20 opacity-0 group-hover:opacity-100 blur-[80px] transition-opacity duration-700 bg-accent/10  "></div>
 
                                 <div className="relative">
                                     <div className="flex items-start justify-between mb-6">
                                         <div className="flex items-center gap-4">
                                             <div
-                                                className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-xl"
-                                                style={{ background: `linear-gradient(135deg, ${calendar.color || "#d946ef"}, #22d3ee)` }}
+                                                className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl ring-1 ring-inset ring-fg/10"
+                                                style={{ background: `${calendar.color || "#00C3C9"}1f`, color: calendar.color || "#00C3C9" }}
                                             >
                                                 <i className={`bi ${calendar.icon || "bi-calendar3"}`}></i>
                                             </div>
 
                                             <div>
-                                                <h3 className={`text-2xl font-black tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
+                                                <h3 className={`text-2xl font-medium tracking-tight ${isDark ? "text-white" : "text-zinc-900"}`}>
                                                     {calendar.name}
                                                 </h3>
-                                                <div className={`mt-1 text-sm ${isDark ? "text-white/40" : "text-slate-500"}`}>
+                                                <div className={`mt-1 text-sm ${isDark ? "text-white/40" : "text-zinc-500"}`}>
                                                     {taskCount} tasks
                                                 </div>
                                             </div>
@@ -204,7 +204,7 @@ export default function CalendarsGalleryPage() {
                                         <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                             <button
                                                 onClick={(e) => openRenameModal(e, calendar)}
-                                                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${isDark ? "bg-white/10 hover:bg-white/20 text-white" : "bg-black/5 hover:bg-black/10 text-slate-700"}`}
+                                                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${isDark ? "bg-white/10 hover:bg-white/20 text-white" : "bg-black/5 hover:bg-black/10 text-zinc-700"}`}
                                             >
                                                 <i className="bi bi-pencil-fill text-sm"></i>
                                             </button>
@@ -218,23 +218,23 @@ export default function CalendarsGalleryPage() {
                                         </div>
                                     </div>
 
-                                    <p className={`text-sm leading-7 ${isDark ? "text-white/55" : "text-slate-600"}`}>
+                                    <p className={`text-sm leading-7 ${isDark ? "text-white/55" : "text-zinc-600"}`}>
                                         {calendar.description || "Visual workspace for content planning and creative organization."}
                                     </p>
                                 </div>
 
                                 {/* PREVIEW */}
-                                <div className={`relative mt-8 rounded-3xl overflow-hidden aspect-[16/10] ${isDark ? "bg-black/40 border border-white/5" : "bg-slate-100/50 border border-black/5"}`}>
+                                <div className={`relative mt-8 rounded-2xl overflow-hidden aspect-[16/10] ${isDark ? "bg-black/40 border border-white/5" : "bg-zinc-100/50 border border-black/5"}`}>
                                     <div
                                         className="absolute inset-0 opacity-20 blur-3xl"
-                                        style={{ background: `linear-gradient(135deg, ${calendar.color || "#d946ef"}, #22d3ee)` }}
+                                        style={{ background: `${calendar.color || "#00C3C9"}` }}
                                     />
                                     <div className="absolute inset-0 p-5 flex flex-col justify-between">
                                         <div>
                                             <div className="w-1/3 h-2 rounded-full bg-current opacity-30 mb-3"></div>
                                             <div className="flex gap-2">
-                                                <div className="w-12 h-6 rounded-lg bg-fuchsia-500/40"></div>
-                                                <div className="w-8 h-6 rounded-lg bg-cyan-500/40"></div>
+                                                <div className="w-12 h-6 rounded-lg bg-accent/40"></div>
+                                                <div className="w-8 h-6 rounded-lg bg-accent/40"></div>
                                             </div>
                                         </div>
                                         <div className="flex justify-end">
@@ -245,7 +245,7 @@ export default function CalendarsGalleryPage() {
 
                                 {/* FOOTER */}
                                 <div className="mt-6 flex items-center justify-between">
-                                    <div className={`flex items-center gap-2 text-sm ${isDark ? "text-white/40" : "text-slate-500"}`}>
+                                    <div className={`flex items-center gap-2 text-sm ${isDark ? "text-white/40" : "text-zinc-500"}`}>
                                         {calendar.syncStatus === "synced" ? (
                                             <>
                                                 <i className="bi bi-cloud-check-fill text-emerald-400"></i>
@@ -259,7 +259,7 @@ export default function CalendarsGalleryPage() {
                                         )}
                                     </div>
 
-                                    <button className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${isDark ? "bg-white/5 hover:bg-white/10 text-white" : "bg-black/[0.04] hover:bg-black/[0.08] text-slate-900"}`}>
+                                    <button className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${isDark ? "bg-white/5 hover:bg-white/10 text-white" : "bg-black/[0.04] hover:bg-black/[0.08] text-zinc-900"}`}>
                                         Open Workspace
                                     </button>
                                 </div>

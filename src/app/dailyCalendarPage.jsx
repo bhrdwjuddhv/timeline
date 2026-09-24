@@ -202,9 +202,9 @@ export default function DailyCalendarPage() {
               absolute
               -inset-40
 
-              bg-gradient-to-tr
-              from-cyan-500/20
-              to-fuchsia-500/20
+              bg-accent/10
+              
+              
 
               blur-[120px]
 
@@ -220,7 +220,7 @@ export default function DailyCalendarPage() {
               w-28
               h-28
 
-              rounded-[36px]
+              rounded-2xl
 
               flex
               items-center
@@ -230,15 +230,15 @@ export default function DailyCalendarPage() {
 
               mb-10
 
-              bg-gradient-to-br
-              from-cyan-500
-              via-blue-500
-              to-fuchsia-500
+              bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+              
+              
+              
 
-              text-white
+              
 
               shadow-2xl
-              shadow-cyan-500/20
+              
             "
             >
 
@@ -250,14 +250,14 @@ export default function DailyCalendarPage() {
             <h2
                 className={`
               text-5xl
-              font-black
+              font-medium
               tracking-tight
               mb-5
 
               ${
                     isDark
                         ? "text-white"
-                        : "text-slate-900"
+                        : "text-zinc-900"
                 }
             `}
             >
@@ -274,7 +274,7 @@ export default function DailyCalendarPage() {
               ${
                     isDark
                         ? "text-white/55"
-                        : "text-slate-600"
+                        : "text-zinc-600"
                 }
             `}
             >
@@ -306,18 +306,18 @@ export default function DailyCalendarPage() {
 
               rounded-2xl
 
-              font-bold
+              font-semibold
               text-lg
 
-              bg-gradient-to-r
-              from-fuchsia-500
-              via-pink-500
-              to-cyan-400
+              bg-fg text-canvas hover:bg-fg/85
+              
+              
+              
 
-              text-white
+              
 
               shadow-2xl
-              shadow-fuchsia-500/20
+              
             "
             >
 
@@ -402,7 +402,7 @@ export default function DailyCalendarPage() {
             rounded-full
             blur-[140px]
 
-            bg-fuchsia-500/10
+            bg-accent/10
           "
           />
 
@@ -433,7 +433,7 @@ export default function DailyCalendarPage() {
             rounded-full
             blur-[140px]
 
-            bg-cyan-500/10
+            bg-accent/10
           "
           />
         </div>
@@ -462,7 +462,7 @@ export default function DailyCalendarPage() {
             ${
                   isDark
                       ? "border-white/10 bg-white/5 text-white/60"
-                      : "border-black/5 bg-white/70 text-slate-600"
+                      : "border-black/5 bg-white/70 text-zinc-600"
               }
           `}
           >
@@ -475,14 +475,14 @@ export default function DailyCalendarPage() {
           <h1
               className={`
             text-5xl
-            font-black
+            font-medium
             tracking-tight
             mb-4
 
             ${
                   isDark
                       ? "text-white"
-                      : "text-slate-900"
+                      : "text-zinc-900"
               }
           `}
           >
@@ -496,7 +496,7 @@ export default function DailyCalendarPage() {
             ${
                   isDark
                       ? "text-white/60"
-                      : "text-slate-600"
+                      : "text-zinc-600"
               }
           `}
           >
@@ -536,7 +536,7 @@ export default function DailyCalendarPage() {
               className={`
             flex-1
 
-            rounded-[36px]
+            rounded-2xl
 
             border
 
@@ -603,12 +603,12 @@ export default function DailyCalendarPage() {
 
                         text-right
                         text-sm
-                        font-bold
+                        font-semibold
 
                         ${
                                 isDark
                                     ? "text-white/40"
-                                    : "text-slate-400"
+                                    : "text-zinc-400"
                             }
                       `}
                         >
@@ -656,8 +656,8 @@ export default function DailyCalendarPage() {
 
                           ${
                                   isDark
-                                      ? "border-slate-900 bg-white/20"
-                                      : "border-white bg-slate-300"
+                                      ? "border-zinc-900 bg-white/20"
+                                      : "border-white bg-zinc-300"
                               }
                         `}
                           />
@@ -722,7 +722,7 @@ export default function DailyCalendarPage() {
 
                                     p-5
 
-                                    rounded-[28px]
+                                    rounded-2xl
 
                                     cursor-pointer
 
@@ -735,8 +735,8 @@ export default function DailyCalendarPage() {
 
                                     ${
                                                   isDark
-                                                      ? "bg-white/[0.04] border-white/10 hover:border-fuchsia-500/40"
-                                                      : "bg-white border-black/5 hover:border-fuchsia-400"
+                                                      ? "bg-white/[0.04] border-white/10 hover:border-accent/40"
+                                                      : "bg-white border-black/5 hover:border-accent"
                                               }
                                   `}
                                           >
@@ -746,10 +746,7 @@ export default function DailyCalendarPage() {
                                                 className="absolute inset-0 opacity-10 blur-3xl"
                                                 style={{
                                                   background:
-                                                      `linear-gradient(135deg, ${
-                                                          calendar?.color ||
-                                                          "#d946ef"
-                                                      }, #22d3ee)`,
+                                                      `${calendar?.color || "#00C3C9"}`,
                                                 }}
                                             />
 
@@ -763,12 +760,12 @@ export default function DailyCalendarPage() {
                                                   <h3
                                                       className={`
                                             text-lg
-                                            font-bold
+                                            font-semibold
 
                                             ${
                                                           isDark
                                                               ? "text-white"
-                                                              : "text-slate-900"
+                                                              : "text-zinc-900"
                                                       }
                                           `}
                                                   >
@@ -787,7 +784,7 @@ export default function DailyCalendarPage() {
                                             ${
                                                           isDark
                                                               ? "text-white/45"
-                                                              : "text-slate-500"
+                                                              : "text-zinc-500"
                                                       }
                                           `}
                                                   >
@@ -809,16 +806,16 @@ export default function DailyCalendarPage() {
                                           rounded-full
 
                                           text-xs
-                                          font-bold
+                                          font-semibold
                                           uppercase
                                           tracking-wider
 
-                                          text-white
+                                          text-fg/80
                                         "
                                                     style={{
                                                       background:
-                                                          calendar?.color ||
-                                                          "#d946ef",
+                                                          `${calendar?.color ||
+                                                          "#00C3C9"}33`,
                                                     }}
                                                 >
                                                   {
@@ -841,7 +838,7 @@ export default function DailyCalendarPage() {
                                             ${
                                                               isDark
                                                                   ? "text-white/60"
-                                                                  : "text-slate-600"
+                                                                  : "text-zinc-600"
                                                           }
                                           `}
                                                       >
@@ -881,14 +878,14 @@ export default function DailyCalendarPage() {
             <div
                 className={`
               text-xl
-              font-black
+              font-medium
               tracking-tight
               mb-5
 
               ${
                     isDark
                         ? "text-white"
-                        : "text-slate-900"
+                        : "text-zinc-900"
                 }
             `}
             >
@@ -904,7 +901,7 @@ export default function DailyCalendarPage() {
 
                     <div
                         className={`
-                    rounded-[28px]
+                    rounded-2xl
 
                     p-10
 
@@ -916,7 +913,7 @@ export default function DailyCalendarPage() {
                     ${
                             isDark
                                 ? "border-white/10 text-white/40"
-                                : "border-black/10 text-slate-400"
+                                : "border-black/10 text-zinc-400"
                         }
                   `}
                     >
@@ -978,7 +975,7 @@ export default function DailyCalendarPage() {
                             relative
                             overflow-hidden
 
-                            rounded-[28px]
+                            rounded-2xl
 
                             p-5
 
@@ -991,8 +988,8 @@ export default function DailyCalendarPage() {
 
                             ${
                                         isDark
-                                            ? "bg-white/[0.04] border-white/10 hover:border-fuchsia-500/40"
-                                            : "bg-white border-black/5 hover:border-fuchsia-400"
+                                            ? "bg-white/[0.04] border-white/10 hover:border-accent/40"
+                                            : "bg-white border-black/5 hover:border-accent"
                                     }
                           `}
                                 >
@@ -1002,10 +999,7 @@ export default function DailyCalendarPage() {
                                       className="absolute inset-0 opacity-10 blur-3xl"
                                       style={{
                                         background:
-                                            `linear-gradient(135deg, ${
-                                                calendar?.color ||
-                                                "#d946ef"
-                                            }, #22d3ee)`,
+                                            `${calendar?.color || "#00C3C9"}`,
                                       }}
                                   />
 
@@ -1022,16 +1016,16 @@ export default function DailyCalendarPage() {
                                   rounded-full
 
                                   text-xs
-                                  font-bold
+                                  font-semibold
                                   uppercase
                                   tracking-wider
 
-                                  text-white
+                                  text-fg/80
                                 "
                                           style={{
                                             background:
-                                                calendar?.color ||
-                                                "#d946ef",
+                                                `${calendar?.color ||
+                                                "#00C3C9"}33`,
                                           }}
                                       >
                                         {
@@ -1054,7 +1048,7 @@ export default function DailyCalendarPage() {
                                   ${
                                               isDark
                                                   ? "bg-white/10 text-white"
-                                                  : "bg-slate-100 text-slate-600"
+                                                  : "bg-zinc-100 text-zinc-600"
                                           }
                                 `}
                                       >
@@ -1077,12 +1071,12 @@ export default function DailyCalendarPage() {
                                     <h3
                                         className={`
                                 text-xl
-                                font-bold
+                                font-semibold
 
                                 ${
                                             isDark
                                                 ? "text-white"
-                                                : "text-slate-900"
+                                                : "text-zinc-900"
                                         }
                               `}
                                     >
@@ -1102,7 +1096,7 @@ export default function DailyCalendarPage() {
                                     ${
                                                     isDark
                                                         ? "text-white/55"
-                                                        : "text-slate-600"
+                                                        : "text-zinc-600"
                                                 }
                                   `}
                                             >

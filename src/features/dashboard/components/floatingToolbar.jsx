@@ -88,14 +88,14 @@ export default function FloatingToolbar({
         z-30
         mb-8
 
-        rounded-[32px]
+        rounded-2xl
 
         border
-        border-white/10
+        border-fg/10
 
-        bg-[#060816]/72
+        bg-canvas/72
 
-        supports-[backdrop-filter]:bg-[#060816]/55
+        supports-[backdrop-filter]:bg-canvas/55
 
         shadow-2xl
         backdrop-blur-xl
@@ -121,17 +121,17 @@ export default function FloatingToolbar({
                     className="
             w-14
             h-14
-            rounded-3xl
-            bg-gradient-to-br
-            from-fuchsia-500
-            via-pink-500
-            to-cyan-400
+            rounded-2xl
+            bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+            
+            
+            
             flex
             items-center
             justify-center
-            text-white
+            
             shadow-2xl
-            shadow-fuchsia-500/20
+            
             shrink-0
           "
                 >
@@ -152,10 +152,10 @@ export default function FloatingToolbar({
                     <div
                         className="
               text-3xl
-              font-black
+              font-medium
               tracking-tight
               truncate
-              text-white
+              text-fg
             "
                     >
                         {
@@ -172,7 +172,7 @@ export default function FloatingToolbar({
               items-center
               gap-3
               text-sm
-              text-white/45
+              text-fg/45
             "
                     >
             <span>
@@ -210,7 +210,7 @@ export default function FloatingToolbar({
                             {/* IDLE */}
                             {saveState === "idle" && (
                                 <>
-                                    <i className="bi bi-cloud-check-fill text-cyan-400"></i>
+                                    <i className="bi bi-cloud-check-fill text-accent"></i>
                                     <span>Synced</span>
                                 </>
                             )}
@@ -243,12 +243,12 @@ export default function FloatingToolbar({
         rounded-2xl
         text-sm
         font-semibold
-        bg-gradient-to-r
-        from-emerald-500
-        to-cyan-400
-        text-white
+        bg-fg text-canvas hover:bg-fg/85
+        
+        
+        
         shadow-xl
-        shadow-emerald-500/20
+        
         hover:scale-[1.03]
         transition-all
         duration-300
@@ -258,7 +258,7 @@ export default function FloatingToolbar({
 
                     {saveState === "saving" ? (
                         <>
-                            <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                            <div className="w-4 h-4 border-2 border-fg/40 border-t-white rounded-full animate-spin" />
                             Syncing
                         </>
                     ) : saveState === "saved" ? (
@@ -324,10 +324,10 @@ export default function FloatingToolbar({
               text-sm
               font-semibold
               border
-              border-white/10
-              bg-white/10
-              text-white
-              hover:bg-white/15
+              border-fg/10
+              bg-fg/10
+              text-fg
+              hover:bg-fg/15
               hover:cursor-pointer
               transition-all
               duration-300
@@ -378,12 +378,12 @@ export default function FloatingToolbar({
 
                   w-[360px]
 
-                  rounded-[28px]
+                  rounded-2xl
 
                   border
-                  border-white/10
+                  border-fg/10
 
-                  bg-[#0b1020]/95
+                  bg-surface/95
 
                   shadow-2xl
                   backdrop-blur-xl
@@ -391,12 +391,12 @@ export default function FloatingToolbar({
                   overflow-hidden
                 "
                             >
-                                <div className="p-5 border-b border-white/10">
-                                    <div className="text-lg font-bold text-white">
+                                <div className="p-5 border-b border-fg/10">
+                                    <div className="text-lg font-semibold text-fg">
                                         Share Calendar
                                     </div>
 
-                                    <p className="mt-2 text-sm leading-6 text-white/50">
+                                    <p className="mt-2 text-sm leading-6 text-fg/50">
                                         Anyone with this link can
                                         view this calendar in
                                         read-only mode.
@@ -408,8 +408,8 @@ export default function FloatingToolbar({
                                         className="
                       rounded-2xl
                       border
-                      border-white/10
-                      bg-black/20
+                      border-fg/10
+                      bg-canvas/20
 
                       flex
                       items-center
@@ -426,7 +426,7 @@ export default function FloatingToolbar({
                         bg-transparent
                         outline-none
                         text-sm
-                        text-white
+                        text-fg
                       "
                                         />
 
@@ -437,10 +437,10 @@ export default function FloatingToolbar({
                                             className="
                                                 px-5
                                                 py-4
-                                                bg-gradient-to-r
-                                                from-fuchsia-500
-                                                to-cyan-400
-                                                text-white
+                                                bg-fg text-canvas hover:bg-fg/85
+                                                
+                                                
+                                                
                                                 font-semibold
                                                 text-sm
                                                 hover:cursor-pointer
@@ -490,10 +490,10 @@ export default function FloatingToolbar({
                 text-sm
                 font-semibold
                 border
-                border-white/10
-                bg-white/10
-                text-white
-                hover:bg-white/15
+                border-fg/10
+                bg-fg/10
+                text-fg
+                hover:bg-fg/15
                 transition-all
               "
                         >
@@ -531,12 +531,12 @@ export default function FloatingToolbar({
 
                 w-[340px]
 
-                rounded-[28px]
+                rounded-2xl
 
                 border
-                border-white/10
+                border-fg/10
 
-                bg-[#0b1020]/95
+                bg-surface/95
 
                 shadow-2xl
                 backdrop-blur-xl
@@ -548,13 +548,13 @@ export default function FloatingToolbar({
                                     >
 
                                         {/* HEADER */}
-                                        <div className="p-5 border-b border-white/10">
+                                        <div className="p-5 border-b border-fg/10">
 
-                                            <div className="text-lg font-bold text-white">
+                                            <div className="text-lg font-semibold text-fg">
                                                 Choose Theme
                                             </div>
 
-                                            <p className="mt-2 text-sm leading-6 text-white/50">
+                                            <p className="mt-2 text-sm leading-6 text-fg/50">
                                                 Personalize your workspace appearance.
                                             </p>
 
@@ -613,13 +613,13 @@ export default function FloatingToolbar({
                                         ${
                                                                     isSelected
                                                                         ? `
-                                                    border-fuchsia-500/40
-                                                    bg-fuchsia-500/10
+                                                    border-accent/40
+                                                    bg-accent/10
                                                 `
                                                                         : `
-                                                    border-white/5
-                                                    bg-white/[0.03]
-                                                    hover:bg-white/[0.06]
+                                                    border-fg/5
+                                                    bg-fg/[0.03]
+                                                    hover:bg-fg/[0.06]
                                                 `
                                                                 }
                                     `}
@@ -636,27 +636,7 @@ export default function FloatingToolbar({
                                                     h-5
                                                     rounded-full
 
-                                                    ${themeItem.background}
-                                                `}
-                                                                        />
-
-                                                                        <div
-                                                                            className={`
-                                                    w-5
-                                                    h-5
-                                                    rounded-full
-
-                                                    ${themeItem.primary}
-                                                `}
-                                                                        />
-
-                                                                        <div
-                                                                            className={`
-                                                    w-5
-                                                    h-5
-                                                    rounded-full
-
-                                                    ${themeItem.secondary}
+                                                    ${themeItem.accent}
                                                 `}
                                                                         />
 
@@ -673,7 +653,7 @@ export default function FloatingToolbar({
                                                                             className="
                                                     text-sm
                                                     font-semibold
-                                                    text-white
+                                                    text-fg
                                                 "
                                                                         >
                                                                             {themeItem.name}
@@ -689,7 +669,7 @@ export default function FloatingToolbar({
                                                 bi
                                                 bi-check-circle-fill
 
-                                                text-fuchsia-400
+                                                text-accent
                                                 text-lg
                                             "
                                                                     />
@@ -717,7 +697,7 @@ export default function FloatingToolbar({
                                             ) =>
                                                 themeItem.name ===
                                                 selectedThemeName
-                                        )?.background ||
+                                        )?.accent ||
                                         "bg-zinc-500"
                                     }
                   `}
@@ -773,10 +753,10 @@ export default function FloatingToolbar({
               text-sm
               font-semibold
               border
-              border-white/10
-              bg-white/10
-              text-white
-              hover:bg-white/15
+              border-fg/10
+              bg-fg/10
+              text-fg
+              hover:bg-fg/15
               transition-all
             "
                     >
@@ -832,12 +812,12 @@ export default function FloatingToolbar({
 
                 w-[320px]
 
-                rounded-[28px]
+                rounded-2xl
 
                 border
-                border-white/10
+                border-fg/10
 
-                bg-[#0b1020]/95
+                bg-surface/95
 
                 shadow-2xl
                 backdrop-blur-xl
@@ -849,13 +829,13 @@ export default function FloatingToolbar({
                             >
 
                                 {/* HEADER */}
-                                <div className="p-5 border-b border-white/10">
+                                <div className="p-5 border-b border-fg/10">
 
-                                    <div className="text-lg font-bold text-white">
+                                    <div className="text-lg font-semibold text-fg">
                                         Export Calendar
                                     </div>
 
-                                    <p className="mt-2 text-sm leading-6 text-white/50">
+                                    <p className="mt-2 text-sm leading-6 text-fg/50">
                                         Download your workspace in high-quality formats.
                                     </p>
 
@@ -884,9 +864,9 @@ export default function FloatingToolbar({
                         w-full
                         rounded-2xl
                         border
-                        border-white/5
-                        bg-white/[0.03]
-                        hover:bg-white/[0.06]
+                        border-fg/5
+                        bg-fg/[0.03]
+                        hover:bg-fg/[0.06]
                         px-4
                         py-4
                         hover:cursor-pointer
@@ -904,15 +884,15 @@ export default function FloatingToolbar({
 
                                 rounded-2xl
 
-                                bg-gradient-to-br
-                                from-fuchsia-500
-                                to-pink-500
+                                bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                                
+                                
 
                                 flex
                                 items-center
                                 justify-center
 
-                                text-white
+                                
                                 text-lg
                             "
                                             >
@@ -927,7 +907,7 @@ export default function FloatingToolbar({
                                                     className="
                                     text-sm
                                     font-semibold
-                                    text-white
+                                    text-fg
                                 "
                                                 >
                                                     Export PNG
@@ -937,7 +917,7 @@ export default function FloatingToolbar({
                                                     className="
                                     mt-1
                                     text-xs
-                                    text-white/40
+                                    text-fg/40
                                 "
                                                 >
                                                     High-resolution image export
@@ -951,9 +931,9 @@ export default function FloatingToolbar({
                             bi
                             bi-arrow-right
 
-                            text-white/30
+                            text-fg/30
 
-                            group-hover:text-white
+                            group-hover:text-fg
                             group-hover:translate-x-1
 
                             transition-all
@@ -982,9 +962,9 @@ export default function FloatingToolbar({
                                             w-full
                                             rounded-2xl
                                             border
-                                            border-white/5
-                                            bg-white/[0.03]
-                                            hover:bg-white/[0.06]
+                                            border-fg/5
+                                            bg-fg/[0.03]
+                                            hover:bg-fg/[0.06]
                                             px-4
                                             py-4
                                             transition-all
@@ -1001,15 +981,15 @@ export default function FloatingToolbar({
 
                                 rounded-2xl
 
-                                bg-gradient-to-br
-                                from-cyan-500
-                                to-blue-500
+                                bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                                
+                                
 
                                 flex
                                 items-center
                                 justify-center
 
-                                text-white
+                                
                                 text-lg
                             "
                                             >
@@ -1024,7 +1004,7 @@ export default function FloatingToolbar({
                                                     className="
                                     text-sm
                                     font-semibold
-                                    text-white
+                                    text-fg
                                 "
                                                 >
                                                     Export PDF
@@ -1034,7 +1014,7 @@ export default function FloatingToolbar({
                                                     className="
                                     mt-1
                                     text-xs
-                                    text-white/40
+                                    text-fg/40
                                 "
                                                 >
                                                     Printable presentation format
@@ -1048,9 +1028,9 @@ export default function FloatingToolbar({
                             bi
                             bi-arrow-right
 
-                            text-white/30
+                            text-fg/30
 
-                            group-hover:text-white
+                            group-hover:text-fg
                             group-hover:translate-x-1
 
                             transition-all

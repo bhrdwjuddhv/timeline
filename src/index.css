@@ -4,6 +4,80 @@
 
 /*
 ======================================================
+DESIGN TOKENS
+
+Dark is the default. `html.light` (set by ThemeProvider
+and the pre-paint script in index.html) swaps the
+semantic colors, so `bg-canvas`, `text-fg`, `bg-accent/10`
+etc. follow the active mode without per-component ternaries.
+======================================================
+*/
+
+@theme {
+    --font-sans: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-canvas: #09090B;
+    --color-surface: #0F0F11;
+    --color-fg: #FFFFFF;
+    --color-accent: #00C3C9;
+
+    --radius-2xl: 0.875rem;
+}
+
+.light {
+    --color-canvas: #FAFAFA;
+    --color-surface: #FFFFFF;
+    --color-fg: #09090B;
+    /* darker cyan keeps small accent text >= 4.5:1 on light surfaces */
+    --color-accent: #007F85;
+
+    --grid-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M0 .5H64M.5 0V64' fill='none' stroke='%23000' stroke-opacity='.07' stroke-dasharray='3 3'/%3E%3C/svg%3E");
+
+    color-scheme: light;
+}
+
+:root {
+    --grid-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M0 .5H64M.5 0V64' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-dasharray='3 3'/%3E%3C/svg%3E");
+
+    color-scheme: dark;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+        color: var(--color-fg);
+        background: var(--grid-image) 0 0 / 64px 64px, var(--color-canvas);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3 {
+        letter-spacing: -0.025em;
+    }
+
+    ::selection {
+        background: color-mix(in oklab, var(--color-accent) 30%, transparent);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+}
+
+/* Technical dashed grid; pair with mask-grid-focus near hero/dashboard visuals. */
+@utility bg-grid {
+    background-image: var(--grid-image);
+    background-size: 64px 64px;
+}
+
+@utility mask-grid-focus {
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, #000 20%, transparent 75%);
+}
+
+/*
+======================================================
 CELL TASKS SCROLLBAR
 
 Subtle 3 px scrollbar that blends with both dark and

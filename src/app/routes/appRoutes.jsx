@@ -201,9 +201,9 @@ export default function AppRoutes() {
                             items-center
                             justify-center
 
-                            bg-[#050816]
+                            bg-canvas
 
-                            text-white
+                            text-fg
 
                             px-6
                         "
@@ -215,14 +215,14 @@ export default function AppRoutes() {
                             <div
                                 className="
                                     text-8xl
-                                    font-black
+                                    font-medium
 
-                                    bg-gradient-to-r
-                                    from-fuchsia-500
-                                    to-cyan-400
+                                    text-fg/40
+                                    
+                                    
 
-                                    bg-clip-text
-                                    text-transparent
+                                    
+                                    
                                 "
                             >
                                 404
@@ -234,7 +234,7 @@ export default function AppRoutes() {
                                     mt-6
 
                                     text-3xl
-                                    font-bold
+                                    font-semibold
                                 "
                             >
                                 Page not found
@@ -245,7 +245,7 @@ export default function AppRoutes() {
                                 className="
                                     mt-4
 
-                                    text-white/60
+                                    text-fg/60
 
                                     max-w-md
                                 "
@@ -270,17 +270,17 @@ export default function AppRoutes() {
 
                                     rounded-2xl
 
-                                    bg-gradient-to-r
-                                    from-fuchsia-500
-                                    to-cyan-400
+                                    bg-fg text-canvas hover:bg-fg/85
+                                    
+                                    
 
-                                    text-white
+                                    
                                     font-semibold
 
                                     shadow-2xl
-                                    shadow-fuchsia-500/30
+                                    
 
-                                    hover:scale-105
+                                    hover:scale-[1.02]
 
                                     transition-all
                                 "

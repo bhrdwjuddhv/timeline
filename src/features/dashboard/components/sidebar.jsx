@@ -92,7 +92,7 @@ export default function Sidebar() {
         flex
         flex-col
         m-4
-        rounded-3xl
+        rounded-2xl
         border
         shadow-2xl
         backdrop-blur-3xl
@@ -121,14 +121,14 @@ export default function Sidebar() {
             rounded-2xl
             object-cover
             shadow-lg
-            shadow-fuchsia-500/20
+            
           "
           />
 
           <span
               className={`
             text-xl
-            font-black
+            font-medium
             tracking-tight
             whitespace-nowrap
             opacity-0
@@ -138,7 +138,7 @@ export default function Sidebar() {
             ${
                   isDark
                       ? "text-white"
-                      : "text-slate-900"
+                      : "text-zinc-900"
               }
           `}
           >
@@ -172,10 +172,10 @@ export default function Sidebar() {
                           isActive
                               ? isDark
                                   ? "text-white bg-white/10"
-                                  : "text-slate-900 bg-black/5"
+                                  : "text-zinc-900 bg-black/5"
                               : isDark
                                   ? "text-white/50 hover:text-white/80 hover:bg-white/5"
-                                  : "text-slate-500 hover:text-slate-800 hover:bg-black/5"
+                                  : "text-zinc-500 hover:text-zinc-800 hover:bg-black/5"
                       }
               `
                   }
@@ -194,11 +194,7 @@ export default function Sidebar() {
                       bottom-1/4
                       w-1
                       rounded-r-full
-                      ${
-                                  isDark
-                                      ? "bg-fuchsia-400"
-                                      : "bg-fuchsia-500"
-                              }
+                      bg-accent
                     `}
                           />
                       )}
@@ -213,7 +209,7 @@ export default function Sidebar() {
                     duration-300
                     ${
                               isActive
-                                  ? "scale-110 text-fuchsia-500"
+                                  ? "scale-110 text-accent"
                                   : "group-hover:scale-110"
                           }
                   `}
@@ -266,7 +262,7 @@ export default function Sidebar() {
             ${
                   isDark
                       ? "text-white hover:bg-white/10"
-                      : "text-slate-900 hover:bg-black/5"
+                      : "text-zinc-900 hover:bg-black/5"
               }
           `}
           >
@@ -277,7 +273,7 @@ export default function Sidebar() {
               ${
                     isDark
                         ? "bi-sun-fill text-yellow-400"
-                        : "bi-moon-fill text-violet-500"
+                        : "bi-moon-fill text-accent"
                 }
               text-xl
               shrink-0
@@ -339,14 +335,14 @@ export default function Sidebar() {
                 w-11
                 h-11
                 rounded-2xl
-                bg-gradient-to-br
-                from-fuchsia-500
-                to-cyan-400
+                bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                
+                
                 flex
                 items-center
                 justify-center
-                text-white
-                font-bold
+                
+                font-semibold
                 shrink-0
               "
               >
@@ -371,7 +367,7 @@ export default function Sidebar() {
                   ${
                         isDark
                             ? "text-white"
-                            : "text-slate-900"
+                            : "text-zinc-900"
                     }
                 `}
                 >
@@ -385,7 +381,7 @@ export default function Sidebar() {
                   ${
                         isDark
                             ? "text-white/50"
-                            : "text-slate-500"
+                            : "text-zinc-500"
                     }
                 `}
                 >
@@ -410,7 +406,7 @@ export default function Sidebar() {
               ${
                     isDark
                         ? "hover:bg-white/10 text-white/70"
-                        : "hover:bg-black/5 text-slate-700"
+                        : "hover:bg-black/5 text-zinc-700"
                 }
             `}
             >
@@ -439,7 +435,7 @@ export default function Sidebar() {
                 bottom-24
                 right-4
                 w-52
-                rounded-3xl
+                rounded-2xl
                 border
                 backdrop-blur-3xl
                 shadow-2xl

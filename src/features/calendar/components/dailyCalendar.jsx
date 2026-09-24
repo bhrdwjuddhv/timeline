@@ -64,10 +64,10 @@ export default function DailyCalendar() {
     <div>
       {/* HEADER */}
       <div className="mb-8">
-        <h1 className={`text-3xl font-bold mb-1 ${isDark ? "text-white" : "text-slate-900"}`}>
+        <h1 className={`text-3xl font-semibold mb-1 ${isDark ? "text-white" : "text-zinc-900"}`}>
           Today
         </h1>
-        <p className={`text-sm ${isDark ? "text-white/50" : "text-slate-500"}`}>
+        <p className={`text-sm ${isDark ? "text-white/50" : "text-zinc-500"}`}>
           {todayLabel} · {todaysTasks.length} task{todaysTasks.length !== 1 ? "s" : ""}
         </p>
       </div>
@@ -82,14 +82,14 @@ export default function DailyCalendar() {
           }`}
         >
           <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-4 ${
-            isDark ? "bg-white/5 text-white/30" : "bg-black/5 text-slate-400"
+            isDark ? "bg-white/5 text-white/30" : "bg-black/5 text-zinc-400"
           }`}>
             <i className="bi bi-calendar-check"></i>
           </div>
-          <h2 className={`text-lg font-semibold mb-1 ${isDark ? "text-white" : "text-slate-900"}`}>
+          <h2 className={`text-lg font-semibold mb-1 ${isDark ? "text-white" : "text-zinc-900"}`}>
             Nothing scheduled today
           </h2>
-          <p className={`text-sm ${isDark ? "text-white/40" : "text-slate-500"}`}>
+          <p className={`text-sm ${isDark ? "text-white/40" : "text-zinc-500"}`}>
             Tasks with today's date will appear here.
           </p>
         </motion.div>
@@ -106,7 +106,7 @@ export default function DailyCalendar() {
               className="grid grid-cols-[80px_1fr] gap-4 items-start"
             >
               <div className={`pt-2.5 text-right text-xs font-semibold tabular-nums ${
-                isDark ? "text-white/30" : "text-slate-400"
+                isDark ? "text-white/30" : "text-zinc-400"
               }`}>
                 {formatHour(hour)}
               </div>
@@ -121,13 +121,13 @@ export default function DailyCalendar() {
                     className={`w-full text-left rounded-xl px-4 py-3 transition-all ${
                       isDark
                         ? "bg-white/[0.05] hover:bg-white/[0.08] border border-white/[0.07]"
-                        : "bg-white hover:bg-slate-50 border border-black/[0.07] shadow-sm"
+                        : "bg-white hover:bg-zinc-50 border border-black/[0.07] shadow-sm"
                     }`}
                   >
-                    <div className={`font-medium text-sm ${isDark ? "text-white" : "text-slate-900"}`}>
+                    <div className={`font-medium text-sm ${isDark ? "text-white" : "text-zinc-900"}`}>
                       {task.title}
                     </div>
-                    <div className={`text-xs mt-0.5 ${isDark ? "text-white/40" : "text-slate-500"}`}>
+                    <div className={`text-xs mt-0.5 ${isDark ? "text-white/40" : "text-zinc-500"}`}>
                       {getCalendarName(task.calendarId)} · {task.time}
                     </div>
                   </motion.button>
@@ -142,7 +142,7 @@ export default function DailyCalendar() {
       {unscheduled.length > 0 && (
         <div>
           <div className={`text-xs font-semibold uppercase tracking-wider mb-3 ${
-            isDark ? "text-white/30" : "text-slate-400"
+            isDark ? "text-white/30" : "text-zinc-400"
           }`}>
             No time set
           </div>
@@ -156,13 +156,13 @@ export default function DailyCalendar() {
                 className={`w-full text-left rounded-xl px-4 py-3 transition-all ${
                   isDark
                     ? "bg-white/[0.05] hover:bg-white/[0.08] border border-white/[0.07]"
-                    : "bg-white hover:bg-slate-50 border border-black/[0.07] shadow-sm"
+                    : "bg-white hover:bg-zinc-50 border border-black/[0.07] shadow-sm"
                 }`}
               >
-                <div className={`font-medium text-sm ${isDark ? "text-white" : "text-slate-900"}`}>
+                <div className={`font-medium text-sm ${isDark ? "text-white" : "text-zinc-900"}`}>
                   {task.title}
                 </div>
-                <div className={`text-xs mt-0.5 ${isDark ? "text-white/40" : "text-slate-500"}`}>
+                <div className={`text-xs mt-0.5 ${isDark ? "text-white/40" : "text-zinc-500"}`}>
                   {getCalendarName(task.calendarId)}
                 </div>
               </motion.button>

@@ -63,21 +63,21 @@ export default function DeleteConfirmModal({
                 overflow-hidden
                 w-full
                 max-w-md
-                rounded-[32px]
+                rounded-2xl
                 border
                 shadow-2xl
                 backdrop-blur-3xl
                 p-8
                 ${
                           isDark
-                              ? "border-white/10 bg-slate-900/85"
+                              ? "border-white/10 bg-zinc-900/85"
                               : "border-black/10 bg-white/85"
                       }
               `}
                   >
 
                     {/* GLOW */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-orange-500/10 pointer-events-none"></div>
+                    <div className="absolute inset-0     pointer-events-none"></div>
 
                     <div className="relative flex flex-col items-center text-center">
 
@@ -86,7 +86,7 @@ export default function DeleteConfirmModal({
                           className={`
                     w-20
                     h-20
-                    rounded-3xl
+                    rounded-2xl
                     flex
                     items-center
                     justify-center
@@ -95,8 +95,8 @@ export default function DeleteConfirmModal({
                     mb-6
                     ${
                               isDark
-                                  ? "bg-red-500/15 text-red-400 shadow-red-500/10"
-                                  : "bg-red-500/10 text-red-500 shadow-red-500/10"
+                                  ? "bg-red-500/15 text-red-400"
+                                  : "bg-red-500/10 text-red-500"
                           }
                   `}
                       >
@@ -107,12 +107,12 @@ export default function DeleteConfirmModal({
                       <h2
                           className={`
                     text-3xl
-                    font-black
+                    font-medium
                     tracking-tight
                     ${
                               isDark
                                   ? "text-white"
-                                  : "text-slate-900"
+                                  : "text-zinc-900"
                           }
                   `}
                       >
@@ -129,7 +129,7 @@ export default function DeleteConfirmModal({
                     ${
                               isDark
                                   ? "text-white/55"
-                                  : "text-slate-600"
+                                  : "text-zinc-600"
                           }
                   `}
                       >
@@ -141,7 +141,7 @@ export default function DeleteConfirmModal({
                       ${
                                 isDark
                                     ? "text-white"
-                                    : "text-slate-900"
+                                    : "text-zinc-900"
                             }
                     `}
                         >
@@ -198,7 +198,7 @@ export default function DeleteConfirmModal({
                       ${
                                 isDark
                                     ? "bg-white/5 hover:bg-white/10 text-white"
-                                    : "bg-black/[0.04] hover:bg-black/[0.08] text-slate-900"
+                                    : "bg-black/[0.04] hover:bg-black/[0.08] text-zinc-900"
                             }
                     `}
                         >
@@ -215,14 +215,14 @@ export default function DeleteConfirmModal({
                       rounded-2xl
                       font-semibold
                       text-white
-                      bg-gradient-to-r
-                      from-red-500
-                      to-orange-500
+                      bg-red-500 hover:bg-red-600
+                      
+                      
                       hover:scale-[1.02]
                       transition-all
                       duration-300
                       shadow-2xl
-                      shadow-red-500/20
+                      
                     "
                         >
                           Delete Forever

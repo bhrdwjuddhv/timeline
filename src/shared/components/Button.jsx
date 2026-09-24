@@ -9,8 +9,6 @@ function Button({
                 }) {
 
     const baseStyles = `
-        relative
-        overflow-hidden
         inline-flex
         items-center
         justify-center
@@ -18,58 +16,42 @@ function Button({
         px-6
         py-3.5
         rounded-2xl
-        font-semibold
-        tracking-wide
+        font-medium
         transition-all
-        duration-300
+        duration-200
+        hover:scale-[1.01]
         active:scale-[0.98]
         disabled:opacity-50
         disabled:cursor-not-allowed
+        disabled:hover:scale-100
     `;
 
     const variants = {
         primary: `
-            bg-gradient-to-r
-            from-fuchsia-500
-            via-pink-500
-            to-orange-400
-            text-white
-            shadow-2xl
-            shadow-fuchsia-500/20
-            hover:scale-105
-            hover:shadow-fuchsia-500/40
+            bg-fg
+            text-canvas
+            hover:bg-fg/85
         `,
 
         secondary: `
             border
-            border-black/5
-            dark:border-white/10
-            bg-white/60
-            dark:bg-white/5
-            backdrop-blur-2xl
-            text-zinc-800
-            dark:text-white/80
-            hover:bg-white/80
-            dark:hover:bg-white/10
-            hover:scale-105
+            border-fg/15
+            bg-transparent
+            text-fg
+            hover:bg-fg/5
+            hover:border-fg/25
         `,
 
         danger: `
-            bg-gradient-to-r
-            from-red-500
-            to-orange-500
+            bg-red-500
             text-white
-            shadow-xl
-            shadow-red-500/20
-            hover:scale-105
-            hover:shadow-red-500/40
+            hover:bg-red-600
         `,
 
         ghost: `
-            text-zinc-700
-            dark:text-white/70
-            hover:bg-black/5
-            dark:hover:bg-white/5
+            text-fg/60
+            hover:text-fg
+            hover:bg-fg/5
         `,
     };
 
@@ -84,26 +66,7 @@ function Button({
             `}
             {...props}
         >
-            {/* Glow Layer */}
-            <div
-                className="
-                    absolute
-                    inset-0
-                    opacity-0
-                    hover:opacity-100
-                    transition
-                    duration-500
-                    bg-gradient-to-r
-                    from-white/10
-                    via-transparent
-                    to-white/10
-
-                "
-            />
-
-            <span className="relative z-10">
-                {children}
-            </span>
+            {children}
         </button>
     );
 }

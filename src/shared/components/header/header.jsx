@@ -1,9 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
+import { useTheme } from "@/app/providers/ThemeContext.jsx";
+
 export default function Header() {
 
     const navigate = useNavigate();
+
+    const { theme, toggleTheme } = useTheme();
 
     const authStatus = useSelector(
         (state) => state.auth.status
@@ -11,119 +15,88 @@ export default function Header() {
 
     const navItems = [
         {
+            label: "Product",
+            href: "/#product",
+        },
+        {
             label: "Features",
-            href: "#features",
+            href: "/#features",
         },
         {
             label: "Sharing",
-            href: "#sharing",
-        },
-        {
-            label: "Workflow",
-            href: "#workflow",
+            href: "/#sharing",
         },
     ];
 
     return (
 
-
         <header
+            className="
+                sticky
+                top-0
+                z-30
 
-        className="
-            sticky
-            top-0
+                h-[72px]
 
-            z-30
+                border-b
+                border-fg/[0.06]
 
-            border-b
-            border-white/6
-
-    bg-[#060816]/92
-
-    backdrop-blur-sm
-
-    supports-[backdrop-filter]:bg-[#060816]/85
-    "
-
-
+                bg-canvas/70
+                backdrop-blur-xl
+            "
         >
 
             <div
                 className="
-          max-w-7xl
-          mx-auto
+                    h-full
+                    max-w-7xl
+                    mx-auto
+                    px-6
 
-          px-6
-          py-5
-
-          flex
-          items-center
-          justify-between
-        "
+                    grid
+                    grid-cols-[1fr_auto_1fr]
+                    items-center
+                "
             >
 
                 {/* LOGO */}
-                <div
+                <button
                     onClick={() => navigate("/")}
                     className="
-            flex
-            items-center
-            gap-4
-
-            cursor-pointer
-          "
+                        flex
+                        items-center
+                        gap-3
+                        justify-self-start
+                        cursor-pointer
+                    "
                 >
 
                     <img
                         src="/logo.webp"
-                        alt="Timeline"
+                        alt=""
                         className="
-              w-14
-              h-14
-
-              rounded-3xl
-
-              object-cover
-
-              shadow-2xl
-              shadow-fuchsia-500/30
-            "
+                            w-8
+                            h-8
+                            rounded-lg
+                            object-cover
+                            ring-1
+                            ring-fg/10
+                        "
                     />
 
-                    <div>
-
-                        <div
-                            className="
-                text-3xl
-                font-black
-                tracking-tight
-                text-white
-              "
-                        >
-                            Timeline
-                        </div>
-
-                        <div
-                            className="
-                text-xs
-                tracking-[0.25em]
-                uppercase
-                text-white/40
-              "
-                        >
-                            Cinematic Planning
-                        </div>
-                    </div>
-                </div>
+                    <span className="text-lg font-medium tracking-tight">
+                        Timeline
+                    </span>
+                </button>
 
                 {/* CENTER NAV */}
                 <nav
                     className="
-            hidden
-            lg:flex
-            items-center
-            gap-10
-          "
+                        hidden
+                        lg:flex
+                        items-center
+                        gap-8
+                    "
                 >
 
                     {
@@ -133,14 +106,11 @@ export default function Header() {
                                 key={item.label}
                                 href={item.href}
                                 className="
-                  text-sm
-                  font-semibold
-
-                  text-white/60
-                  hover:text-white
-
-                  transition-colors
-                "
+                                    text-sm
+                                    text-fg/55
+                                    hover:text-fg
+                                    transition-colors
+                                "
                             >
                                 {item.label}
                             </a>
@@ -151,11 +121,33 @@ export default function Header() {
                 {/* RIGHT */}
                 <div
                     className="
-            flex
-            items-center
-            gap-4
-          "
+                        col-start-3
+                        justify-self-end
+                        flex
+                        items-center
+                        gap-2
+                    "
                 >
+
+                    <button
+                        onClick={toggleTheme}
+                        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+                        className="
+                            w-9
+                            h-9
+                            rounded-lg
+                            flex
+                            items-center
+                            justify-center
+                            text-fg/55
+                            hover:text-fg
+                            hover:bg-fg/5
+                            transition-colors
+                            cursor-pointer
+                        "
+                    >
+                        <i className={`bi ${theme === "dark" ? "bi-sun" : "bi-moon-stars"}`} />
+                    </button>
 
                     {
                         authStatus ? (
@@ -165,27 +157,18 @@ export default function Header() {
                                     navigate("/dashboard")
                                 }
                                 className="
-                  px-6
-                  py-3
-
-                  rounded-2xl
-
-                  bg-gradient-to-r
-                  from-fuchsia-500
-                  to-cyan-400
-
-                  text-white
-                  font-semibold
-
-                  shadow-xl
-                  shadow-fuchsia-500/30
-
-                  hover:scale-105
-
-                  transition-all
-                "
+                                    px-4
+                                    py-2
+                                    rounded-lg
+                                    text-sm
+                                    font-medium
+                                    bg-fg
+                                    text-canvas
+                                    hover:bg-fg/85
+                                    transition-colors
+                                    cursor-pointer
+                                "
                             >
-
                                 Open Workspace
                             </button>
 
@@ -195,42 +178,30 @@ export default function Header() {
                                 <Link
                                     to="/login"
                                     className="
-                    px-5
-                    py-3
-
-                    rounded-2xl
-
-                    text-white/70
-                    hover:text-white
-
-                    transition-colors
-                  "
+                                        px-4
+                                        py-2
+                                        text-sm
+                                        text-fg/55
+                                        hover:text-fg
+                                        transition-colors
+                                    "
                                 >
-                                    Login
+                                    Log in
                                 </Link>
 
                                 <Link
                                     to="/signup"
                                     className="
-                    px-6
-                    py-3
-
-                    rounded-2xl
-
-                    bg-gradient-to-r
-                    from-fuchsia-500
-                    to-cyan-400
-
-                    text-white
-                    font-semibold
-
-                    shadow-xl
-                    shadow-fuchsia-500/30
-
-                    hover:scale-105
-
-                    transition-all
-                  "
+                                        px-4
+                                        py-2
+                                        rounded-lg
+                                        text-sm
+                                        font-medium
+                                        bg-fg
+                                        text-canvas
+                                        hover:bg-fg/85
+                                        transition-colors
+                                    "
                                 >
                                     Start Free
                                 </Link>

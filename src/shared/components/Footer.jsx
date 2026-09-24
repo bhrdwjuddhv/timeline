@@ -16,7 +16,7 @@ const socialLinks = [
 
         url: "https://github.com/bhrdwjuddhv",
 
-        glow: "hover:shadow-fuchsia-500/25",
+        glow: "hover:shadow-accent/25",
     },
 
     {
@@ -26,7 +26,7 @@ const socialLinks = [
 
         url: "https://www.linkedin.com/in/bhrdwjuddhv/",
 
-        glow: "hover:shadow-cyan-500/25",
+        glow: "hover:shadow-accent/25",
     },
 
     {
@@ -36,7 +36,7 @@ const socialLinks = [
 
         url: "https://x.com/uddhavbhard",
 
-        glow: "hover:shadow-blue-500/25",
+        glow: "hover:shadow-accent/25",
     },
 
 ];
@@ -56,9 +56,9 @@ export default function Footer() {
                 relative
 
                 border-t
-                border-white/[0.06]
+                border-fg/[0.06]
 
-                bg-[#050816]
+                bg-canvas
 
                 overflow-hidden
             "
@@ -77,7 +77,7 @@ export default function Footer() {
 
                     rounded-full
 
-                    bg-fuchsia-500/10
+                    bg-accent/10
 
                     blur-[140px]
                 "
@@ -94,7 +94,7 @@ export default function Footer() {
 
                     rounded-full
 
-                    bg-cyan-500/10
+                    bg-accent/10
 
                     blur-[150px]
                 "
@@ -107,11 +107,7 @@ export default function Footer() {
                     absolute
                     inset-0
 
-                    opacity-[0.03]
-
-                    [background-image:linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)]
-
-                    [background-size:50px_50px]
+                    bg-grid
                 "
             />
 
@@ -179,18 +175,18 @@ export default function Footer() {
                                 w-16
                                 h-16
 
-                                rounded-[28px]
+                                rounded-2xl
 
-                                bg-gradient-to-br
-                                from-fuchsia-500
-                                via-pink-500
-                                to-cyan-400
+                                bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                                
+                                
+                                
 
                                 flex
                                 items-center
                                 justify-center
 
-                                shadow-[0_0_60px_rgba(217,70,239,0.35)]
+                                shadow-[0_0_60px_rgba(0,195,201,0.35)]
                             "
                         >
 
@@ -199,9 +195,9 @@ export default function Footer() {
                                     absolute
                                     inset-[1px]
 
-                                    rounded-[27px]
+                                    rounded-2xl
 
-                                    bg-[#0b1020]
+                                    bg-surface
                                 "
                             />
 
@@ -213,7 +209,7 @@ export default function Footer() {
                                     relative
                                     z-10
 
-                                    text-white
+                                    text-fg
                                     text-2xl
                                 "
                             ></i>
@@ -225,10 +221,10 @@ export default function Footer() {
                             <h2
                                 className="
                                     text-3xl
-                                    font-black
+                                    font-medium
                                     tracking-tight
 
-                                    text-white
+                                    text-fg
                                 "
                             >
                                 Timeline
@@ -239,7 +235,7 @@ export default function Footer() {
                                     mt-1
 
                                     text-sm
-                                    text-white/45
+                                    text-fg/45
                                 "
                             >
                                 Plan visually. Sync seamlessly.
@@ -259,7 +255,7 @@ export default function Footer() {
                             text-[15px]
                             leading-8
 
-                            text-white/42
+                            text-fg/42
                         "
                     >
                         Built for creators, planners,
@@ -292,7 +288,7 @@ export default function Footer() {
                             text-xs
                             uppercase
                             tracking-[0.2em]
-                            text-white/30
+                            text-fg/30
                             font-semibold
                         "
                     >
@@ -333,21 +329,21 @@ export default function Footer() {
                                     rounded-2xl
 
                                     border
-                                    border-white/[0.08]
+                                    border-fg/[0.08]
 
-                                    bg-white/[0.03]
+                                    bg-fg/[0.03]
 
                                     flex
                                     items-center
                                     justify-center
 
-                                    text-white/60
+                                    text-fg/60
                                     text-lg
 
                                     shadow-lg
 
-                                    hover:bg-white/[0.08]
-                                    hover:text-white
+                                    hover:bg-fg/[0.08]
+                                    hover:text-fg
                                     hover:-translate-y-1
 
                                     ${social.glow}
@@ -364,9 +360,7 @@ export default function Footer() {
 
                                         rounded-2xl
 
-                                        bg-gradient-to-br
-                                        from-white/[0.08]
-                                        to-transparent
+                                        bg-fg/[0.04]
 
                                         opacity-0
 
@@ -405,16 +399,16 @@ export default function Footer() {
                             rounded-2xl
 
                             border
-                            border-white/10
+                            border-fg/10
 
-                            bg-white/[0.03]
+                            bg-fg/[0.03]
 
                             text-sm
                             font-semibold
-                            text-white/70
+                            text-fg/70
 
-                            hover:bg-white/[0.07]
-                            hover:text-white
+                            hover:bg-fg/[0.07]
+                            hover:text-fg
 
                             transition-all
                             duration-300
@@ -437,22 +431,22 @@ export default function Footer() {
                             to="/terms"
                             className="
                                 text-xs
-                                text-white/30
-                                hover:text-white/60
+                                text-fg/30
+                                hover:text-fg/60
                                 transition-colors
                             "
                         >
                             Terms of Use
                         </Link>
 
-                        <span className="text-white/15 text-xs">·</span>
+                        <span className="text-fg/15 text-xs">·</span>
 
                         <Link
                             to="/privacy"
                             className="
                                 text-xs
-                                text-white/30
-                                hover:text-white/60
+                                text-fg/30
+                                hover:text-fg/60
                                 transition-colors
                             "
                         >
@@ -467,7 +461,7 @@ export default function Footer() {
                         className="
                             text-xs
                             tracking-wide
-                            text-white/25
+                            text-fg/25
                         "
                     >
                         © 2026 Timeline.

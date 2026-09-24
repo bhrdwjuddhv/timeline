@@ -27,8 +27,8 @@ export default function DashboardLayout({
 
         ${
                 isDark
-                    ? "bg-[#050816]"
-                    : "bg-[#f6f7fb]"
+                    ? "bg-[#09090B]"
+                    : "bg-[#FAFAFA]"
             }
       `}
         >
@@ -46,7 +46,7 @@ export default function DashboardLayout({
         "
             >
 
-                {/* FUCHSIA GLOW */}
+                {/* ACCENT GLOW */}
 
                 <motion.div
                     animate={{
@@ -75,13 +75,13 @@ export default function DashboardLayout({
 
             ${
                         isDark
-                            ? "bg-fuchsia-500/10"
-                            : "bg-fuchsia-500/5"
+                            ? "bg-accent/10"
+                            : "bg-accent/5"
                     }
           `}
                 />
 
-                {/* CYAN GLOW */}
+                {/* PALE GLOW */}
 
                 <motion.div
                     animate={{
@@ -110,41 +110,15 @@ export default function DashboardLayout({
 
             ${
                         isDark
-                            ? "bg-cyan-500/10"
-                            : "bg-cyan-500/5"
+                            ? "bg-sky-200/10"
+                            : "bg-sky-300/10"
                     }
           `}
                 />
 
                 {/* GRID */}
 
-                <div
-                    className={`
-            absolute
-            inset-0
-
-            opacity-[0.02]
-
-            ${
-                        isDark
-                            ? "bg-[linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)]"
-                            : "bg-[linear-gradient(to_right,black_1px,transparent_1px),linear-gradient(to_bottom,black_1px,transparent_1px)]"
-                    }
-
-            bg-[size:64px_64px]
-          `}
-                />
-
-                {/* DARK OVERLAY */}
-
-                <div
-                    className="
-            absolute
-            inset-0
-
-            bg-[#050816]/35
-          "
-                />
+                <div className="absolute inset-0 bg-grid" />
             </div>
 
             {/* ========================================= */}
@@ -176,7 +150,7 @@ export default function DashboardLayout({
           ${
                     isDark
                         ? "text-white"
-                        : "text-slate-900"
+                        : "text-zinc-900"
                 }
         `}
             >
@@ -197,8 +171,8 @@ export default function DashboardLayout({
 
             ${
                         isDark
-                            ? "bg-gradient-to-b from-[#050816]/90 to-transparent"
-                            : "bg-gradient-to-b from-[#f6f7fb]/90 to-transparent"
+                            ? "bg-gradient-to-b from-[#09090B]/90 to-transparent"
+                            : "bg-gradient-to-b from-[#FAFAFA]/90 to-transparent"
                     }
           `}
                 />
@@ -234,7 +208,7 @@ export default function DashboardLayout({
                         className={`
               relative
 
-              rounded-[40px]
+              rounded-2xl
 
               border
 
@@ -249,8 +223,8 @@ export default function DashboardLayout({
 
               ${
                             isDark
-                                ? "border-white/10 bg-[#0b1020]/80 shadow-black/40"
-                                : "border-black/5 bg-white/85 shadow-slate-200/60"
+                                ? "border-white/10 bg-[#0F0F11]/80 shadow-black/40"
+                                : "border-black/5 bg-white/85 shadow-zinc-200/60"
                         }
             `}
                     >
@@ -264,10 +238,10 @@ export default function DashboardLayout({
 
                 pointer-events-none
 
-                bg-gradient-to-br
-                from-fuchsia-500/[0.02]
-                via-transparent
-                to-cyan-500/[0.02]
+                
+                
+                
+                
               "
                         />
 

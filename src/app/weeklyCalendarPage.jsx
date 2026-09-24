@@ -57,12 +57,12 @@ export default function WeeklyCalendarPage() {
   const isDark = theme === "dark";
 
   const border = isDark ? "border-white/10" : "border-black/5";
-  const muted = isDark ? "text-white/40" : "text-slate-400";
+  const muted = isDark ? "text-white/40" : "text-zinc-400";
 
   /* Minimal theme object for Box (platform colours are
      internal to Box; only text/background adapt here). */
   const boxTheme = {
-    text: isDark ? "text-white" : "text-slate-900",
+    text: isDark ? "text-white" : "text-zinc-900",
     taskGradient: isDark
         ? "bg-white/10 border-white/20"
         : "bg-black/[0.03] border-black/10",
@@ -261,7 +261,7 @@ export default function WeeklyCalendarPage() {
           gap-1
           truncate
           text-[11px]
-          ${isDark ? "text-white/40" : "text-slate-500"}
+          ${isDark ? "text-white/40" : "text-zinc-500"}
         `}
         >
           <i className="bi bi-calendar3 shrink-0" />
@@ -305,21 +305,21 @@ export default function WeeklyCalendarPage() {
             ${
                   isDark
                       ? "border-white/10 bg-white/5 text-white/60"
-                      : "border-black/5 bg-white/70 text-slate-600"
+                      : "border-black/5 bg-white/70 text-zinc-600"
               }
           `}
           >
-            <div className="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></div>
+            <div className="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
             Weekly timeline
           </div>
 
           <h1
               className={`
             text-5xl
-            font-black
+            font-medium
             tracking-tight
             mb-4
-            ${isDark ? "text-white" : "text-slate-900"}
+            ${isDark ? "text-white" : "text-zinc-900"}
           `}
           >
             This Week
@@ -328,7 +328,7 @@ export default function WeeklyCalendarPage() {
           <p
               className={`
             text-lg
-            ${isDark ? "text-white/60" : "text-slate-600"}
+            ${isDark ? "text-white/60" : "text-zinc-600"}
           `}
           >
             {days[0].toLocaleDateString("en-US", {
@@ -380,7 +380,7 @@ export default function WeeklyCalendarPage() {
                 ${
                       isDark
                           ? "bg-white/5 text-white/30"
-                          : "bg-black/5 text-slate-400"
+                          : "bg-black/5 text-zinc-400"
                   }
               `}
               >
@@ -392,7 +392,7 @@ export default function WeeklyCalendarPage() {
                 text-lg
                 font-semibold
                 mb-1
-                ${isDark ? "text-white" : "text-slate-900"}
+                ${isDark ? "text-white" : "text-zinc-900"}
               `}
               >
                 Nothing planned this week
@@ -401,7 +401,7 @@ export default function WeeklyCalendarPage() {
               <p
                   className={`
                 text-sm
-                ${isDark ? "text-white/40" : "text-slate-500"}
+                ${isDark ? "text-white/40" : "text-zinc-500"}
               `}
               >
                 Tasks from yesterday through the next six days will appear here.
@@ -412,7 +412,7 @@ export default function WeeklyCalendarPage() {
 
             <div
                 className={`
-              rounded-[36px]
+              rounded-2xl
               border
               backdrop-blur-3xl
               shadow-2xl
@@ -435,7 +435,7 @@ export default function WeeklyCalendarPage() {
                 backdrop-blur-3xl
                 border-b
                 ${border}
-                ${isDark ? "bg-slate-900/90" : "bg-white/90"}
+                ${isDark ? "bg-zinc-900/90" : "bg-white/90"}
               `}
                   style={{
                     display: "grid",
@@ -463,12 +463,12 @@ export default function WeeklyCalendarPage() {
                         <div
                             className={`
                           text-xs
-                          font-black
+                          font-medium
                           uppercase
                           tracking-widest
                           ${
                                 isToday
-                                    ? "text-fuchsia-400"
+                                    ? "text-accent"
                                     : muted
                             }
                         `}
@@ -488,13 +488,13 @@ export default function WeeklyCalendarPage() {
                           items-center
                           justify-center
                           text-xl
-                          font-black
+                          font-medium
                           ${
                                 isToday
-                                    ? "rounded-full bg-fuchsia-500 text-white"
+                                    ? "rounded-full bg-accent text-[#09090B]"
                                     : isDark
                                         ? "text-white"
-                                        : "text-slate-900"
+                                        : "text-zinc-900"
                             }
                         `}
                         >
@@ -519,7 +519,7 @@ export default function WeeklyCalendarPage() {
                   <span
                       className={`
                     text-[10px]
-                    font-black
+                    font-medium
                     uppercase
                     tracking-widest
                     ${muted}
@@ -611,7 +611,7 @@ export default function WeeklyCalendarPage() {
                         pr-2
                         text-right
                         text-xs
-                        font-bold
+                        font-semibold
                         ${muted}
                       `}
                       >

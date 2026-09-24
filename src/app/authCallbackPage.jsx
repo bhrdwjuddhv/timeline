@@ -109,7 +109,7 @@ export default function AuthCallbackPage() {
     if (pendingUser) {
 
         return (
-            <div className="min-h-screen bg-[#050816]">
+            <div className="min-h-screen bg-canvas">
                 <AcceptTermsModal
                     onAccepted={() => {
                         dispatch(login(pendingUser));
@@ -128,8 +128,8 @@ export default function AuthCallbackPage() {
                 flex
                 items-center
                 justify-center
-                bg-[#050816]
-                text-white
+                bg-canvas
+                text-fg
             "
         >
 
@@ -145,8 +145,8 @@ export default function AuthCallbackPage() {
                         rounded-full
 
                         border-4
-                        border-white/20
-                        border-t-fuchsia-400
+                        border-fg/20
+                        border-t-accent
 
                         animate-spin
                     "
