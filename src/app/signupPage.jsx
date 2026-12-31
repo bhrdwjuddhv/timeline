@@ -1,4 +1,4 @@
-import React, {
+import {
     useEffect,
     useState,
 } from "react";
@@ -14,10 +14,6 @@ import {
 } from "react-redux";
 
 import {
-    motion,
-} from "motion/react";
-
-import {
     useForm,
 } from "react-hook-form";
 
@@ -27,11 +23,9 @@ import {
     login,
 } from "../store/AuthSlice.js";
 
-import {
-    Input,
-    Button,
-    Header,
-} from "../shared/components/index.js";
+import { Button, Input } from "../shared/components/index.js";
+import SkyScene from "@/shared/components/SkyScene.jsx";
+import { AuthCard, FieldError } from "@/features/auth/authParts.jsx";
 
 export default function SignupPage() {
 
@@ -208,722 +202,122 @@ export default function SignupPage() {
         };
 
     return (
+        <SkyScene>
+            <div className="flex w-full max-w-6xl flex-col items-center justify-center gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-20">
+                <div className="hidden max-w-lg pt-52 lg:block">
+                    <h2 className="text-6xl font-light leading-none tracking-[-0.045em] text-balance">
+                        Your next month of content, on one page
+                    </h2>
+                    <p className="mt-6 max-w-md text-lg leading-7 text-white/85">
+                        Set up a calendar for each brand or campaign, drop in your posts,
+                        and share the plan with a link.
+                    </p>
+                </div>
 
-        <div
-            className="
-            relative
-            min-h-screen
-            overflow-hidden
-            bg-canvas
-        "
-        >
-
-            {/* HEADER */}
-            <Header />
-
-            {/* PAGE */}
-            <div
-                className="
-                relative
-                z-10
-
-                min-h-screen
-
-                flex
-                items-center
-                justify-center
-
-                px-6
-                pt-32
-                pb-16
-            "
-            >
-
-                {/* GLOWS */}
-                <div
-                    className="
-                    absolute
-                    top-[-200px]
-                    left-[-120px]
-
-                    w-[700px]
-                    h-[700px]
-
-                    rounded-full
-
-                    bg-accent/20
-
-                    blur-[150px]
-                "
-                />
-
-                <div
-                    className="
-                    absolute
-                    bottom-[-200px]
-                    right-[-120px]
-
-                    w-[700px]
-                    h-[700px]
-
-                    rounded-full
-
-                    bg-accent/20
-
-                    blur-[150px]
-                "
-                />
-
-                {/* GRID */}
-                <motion.div
-
-                    initial={{
-                        opacity: 0,
-                        y: 20,
-                    }}
-
-                    animate={{
-                        opacity: 1,
-                        y: 0,
-                    }}
-
-                    transition={{
-                        duration: 0.45,
-                    }}
-
-                    className="
-                    relative
-                    z-10
-
-                    w-full
-                    max-w-7xl
-
-                    grid
-                    lg:grid-cols-2
-
-                    overflow-hidden
-
-                    rounded-2xl
-
-                    border
-                    border-fg/10
-
-                    bg-fg/[0.03]
-
-                    backdrop-blur-3xl
-
-                    shadow-2xl
-                "
+                <AuthCard
+                    title="Create your account"
+                    text="It's free to start."
+                    error={error}
+                    onGoogle={handleGoogleSignup}
                 >
-
-                    {/* LEFT SIDE */}
-                    <div
-                        className="
-                        relative
-                        overflow-hidden
-
-                        p-16
-
-                        hidden
-                        lg:flex
-
-                        flex-col
-                        justify-between
-                    "
-                    >
-
-                        <div
-                            className="
-                            absolute
-                            inset-0
-
-                            
-                            
-                            
-                        "
-                        />
-
-                        <div className="relative z-10">
-
-                            {/* LOGO */}
-                            <div
-                                className="
-                                flex
-                                items-center
-                                gap-5
-                            "
-                            >
-
-                                <motion.div
-
-                                    whileHover={{
-                                        scale: 1.06,
-                                        rotate: 4,
-                                    }}
-
-                                    className="
-                                    w-20
-                                    h-20
-
-                                    rounded-2xl
-
-                                    overflow-hidden
-
-                                    shadow-2xl
-                                    
-                                "
-                                >
-
-                                    <img
-                                        src="/logo.webp"
-                                        alt="Timeline"
-                                        className="w-full h-full object-cover"
-                                    />
-
-                                </motion.div>
-
-                                <div>
-
-                                    <div
-                                        className="
-                                        text-5xl
-                                        font-medium
-                                        tracking-tight
-                                        text-fg
-                                    "
-                                    >
-                                        Timeline
-                                    </div>
-
-                                    <div
-                                        className="
-                                        text-fg/50
-                                        mt-2
-                                    "
-                                    >
-                                        Cinematic planning platform
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* HERO */}
-                            <div className="mt-24">
-
-                                <div
-                                    className="
-                                    inline-flex
-                                    items-center
-                                    gap-2
-
-                                    px-4
-                                    py-2
-
-                                    rounded-full
-
-                                    border
-                                    border-fg/10
-
-                                    bg-fg/[0.03]
-
-                                    text-sm
-                                    text-fg/70
-                                "
-                                >
-
-                                    <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-
-                                    Realtime synced workspaces
-                                </div>
-
-                                <h1
-                                    className="
-                                    mt-10
-
-                                    text-6xl
-                                    font-medium
-                                    leading-[0.95]
-                                    tracking-tight
-
-                                    text-fg
-                                "
-                                >
-
-                                    Build
-                                    <span
-                                        className="
-                                        text-fg/40
-                                        
-                                        
-
-                                        
-                                        
-                                    "
-                                    >
-                                    {" "}visual systems
-                                </span>
-
-                                    <br />
-
-                                    for creative work.
-                                </h1>
-
-                                <p
-                                    className="
-                                    mt-10
-
-                                    text-xl
-                                    leading-9
-
-                                    text-fg/60
-
-                                    max-w-xl
-                                "
-                                >
-                                    Organize campaigns,
-                                    launches, social content,
-                                    brand systems, and team
-                                    workflows inside immersive
-                                    cinematic calendars.
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* FEATURES */}
-                        <div
-                            className="
-                            relative
-                            z-10
-
-                            grid
-                            grid-cols-2
-                            gap-5
-                        "
-                        >
-
-                            {[
-                                {
-                                    icon: "bi-share-fill",
-                                    label: "One-click sharing",
-                                },
-
-                                {
-                                    icon: "bi-cloud-check-fill",
-                                    label: "Cloud synced",
-                                },
-
-                                {
-                                    icon: "bi-file-earmark-image-fill",
-                                    label: "Beautiful exports",
-                                },
-
-                                {
-                                    icon: "bi-grid-1x2-fill",
-                                    label: "Unlimited workspaces",
-                                },
-                            ].map((item) => (
-
-                                <motion.div
-
-                                    whileHover={{
-                                        y: -4,
-                                    }}
-
-                                    key={item.label}
-
-                                    className="
-                                    rounded-2xl
-
-                                    border
-                                    border-fg/10
-
-                                    bg-fg/[0.03]
-
-                                    p-5
-                                "
-                                >
-
-                                    <div
-                                        className="
-                                        w-12
-                                        h-12
-
-                                        rounded-2xl
-
-                                        flex
-                                        items-center
-                                        justify-center
-
-                                        bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
-                                        text-lg
-
-                                        
-                                        
-                                        
-                                    "
-                                    >
-
-                                        <i className={`bi ${item.icon}`}></i>
-
-                                    </div>
-
-                                    <div
-                                        className="
-                                        mt-4
-                                        text-fg/80
-                                        font-semibold
-                                    "
-                                    >
-                                        {item.label}
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* RIGHT SIDE */}
-                    <div
-                        className="
-                        p-8
-                        md:p-14
-                        xl:p-16
-                    "
-                    >
-
+                    <form onSubmit={handleSubmit(createAccount)} className="space-y-5">
                         <div>
-
-                            <h2
-                                className="
-                                text-5xl
-                                font-medium
-                                tracking-tight
-                                text-fg
-                            "
-                            >
-                                Create Account
-                            </h2>
-
-                            <p
-                                className="
-                                mt-5
-
-                                text-lg
-                                leading-8
-
-                                text-fg/60
-                            "
-                            >
-                                Start building immersive
-                                creative planning systems today.
-                            </p>
-                        </div>
-
-                        {/* ERROR */}
-                        {error && (
-
-                            <div
-                                className="
-                                mt-8
-
-                                rounded-2xl
-
-                                border
-                                border-red-500/20
-
-                                bg-red-500/10
-
-                                px-5
-                                py-4
-
-                                text-red-400
-                            "
-                            >
-                                {error}
-                            </div>
-                        )}
-
-                        {/* GOOGLE */}
-                        <button
-                            type="button"
-
-                            onClick={handleGoogleSignup}
-
-                            className="
-                            w-full
-
-                            mt-10
-                            hover:cursor-pointer
-                            flex
-                            items-center
-                            justify-center
-                            gap-4
-
-                            py-4
-
-                            rounded-2xl
-
-                            border
-                            border-fg/10
-
-                            bg-fg/[0.03]
-
-                            hover:bg-fg/[0.06]
-                            hover:scale-[1.02]
-
-                            transition-all
-                        "
-                        >
-
-                            <div
-                                className="
-                                w-10
-                                h-10
-
-                                rounded-full
-
-                                bg-fg
-
-                                flex
-                                items-center
-                                justify-center
-                            "
-                            >
-
-                                <i className="bi bi-google text-canvas"></i>
-
-                            </div>
-
-                            <span
-                                className="
-                                text-fg
-                                font-semibold
-                                text-lg
-                            "
-                            >
-                            Continue with Google
-                        </span>
-                        </button>
-
-                        {/* DIVIDER */}
-                        <div
-                            className="
-                            flex
-                            items-center
-                            gap-5
-
-                            my-10
-                        "
-                        >
-
-                            <div className="flex-1 h-px bg-fg/10"></div>
-
-                            <span
-                                className="
-                                text-sm
-                                uppercase
-                                tracking-[0.25em]
-
-                                text-fg/40
-                            "
-                            >
-                            OR
-                        </span>
-
-                            <div className="flex-1 h-px bg-fg/10"></div>
-                        </div>
-
-                        {/* FORM */}
-                        <form
-                            onSubmit={handleSubmit(createAccount)}
-                            className="space-y-7"
-                        >
-
                             <Input
-                                label="Full Name"
+                                label="Full name"
                                 type="text"
-                                placeholder="Enter your full name"
-
+                                autoComplete="name"
                                 {...register("name", {
-                                    required:
-                                        "Name is required",
+                                    required: "Name is required",
                                 })}
                             />
+                            <FieldError error={errors.name} />
+                        </div>
 
-                            {errors.name && (
-                                <p className="mt-2 text-sm text-red-400">
-                                    {errors.name.message}
-                                </p>
-                            )}
-
+                        <div>
                             <Input
                                 label="Email"
                                 type="email"
-                                placeholder="Enter your email"
-
+                                autoComplete="email"
                                 {...register("email", {
-                                    required:
-                                        "Email is required",
-
+                                    required: "Email is required",
                                     pattern: {
-                                        value:
-                                            /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-
-                                        message:
-                                            "Enter a valid email address",
+                                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                        message: "Enter a valid email address",
                                     },
                                 })}
                             />
+                            <FieldError error={errors.email} />
+                        </div>
 
-                            {errors.email && (
-                                <p className="mt-2 text-sm text-red-400">
-                                    {errors.email.message}
-                                </p>
-                            )}
-
+                        <div>
                             <Input
                                 label="Password"
                                 type="password"
-                                placeholder="Create a password"
-
+                                autoComplete="new-password"
+                                placeholder="At least 8 characters"
                                 {...register("password", {
-                                    required:
-                                        "Password is required",
-
+                                    required: "Password is required",
                                     minLength: {
                                         value: 8,
-
-                                        message:
-                                            "Minimum 8 characters required",
+                                        message: "Use at least 8 characters",
                                     },
                                 })}
                             />
+                            <FieldError error={errors.password} />
+                        </div>
 
-                            {errors.password && (
-                                <p className="mt-2 text-sm text-red-400">
-                                    {errors.password.message}
-                                </p>
-                            )}
-
+                        <div>
                             <Input
-                                label="Confirm Password"
+                                label="Confirm password"
                                 type="password"
-                                placeholder="Confirm password"
-
+                                autoComplete="new-password"
                                 {...register("confirmPassword", {
                                     validate: (value) =>
                                         value === watch("password") ||
                                         "Passwords do not match",
                                 })}
                             />
+                            <FieldError error={errors.confirmPassword} />
+                        </div>
 
-                            {errors.confirmPassword && (
-                                <p className="mt-2 text-sm text-red-400">
-                                    {errors.confirmPassword.message}
-                                </p>
-                            )}
-
+                        <div>
                             <div className="flex items-start gap-3">
-
                                 <input
                                     type="checkbox"
                                     id="acceptTerms"
-                                    className="
-                                        mt-1
-                                        w-5
-                                        h-5
-                                        rounded
-                                        accent-accent
-                                        shrink-0
-                                        cursor-pointer
-                                    "
+                                    className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-accent"
                                     {...register("acceptTerms", {
                                         required:
                                             "You must accept the Terms of Use and Privacy Policy to create an account.",
                                     })}
                                 />
-
-                                <label
-                                    htmlFor="acceptTerms"
-                                    className="
-                                        text-sm
-                                        leading-6
-                                        text-fg/60
-                                        cursor-pointer
-                                    "
-                                >
+                                <label htmlFor="acceptTerms" className="cursor-pointer text-sm leading-6 text-fg/70">
                                     I agree to the{" "}
-                                    <Link
-                                        to="/terms"
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="text-accent hover:text-accent font-semibold transition-colors"
-                                    >
+                                    <Link to="/terms" target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
                                         Terms of Use
                                     </Link>{" "}
                                     and{" "}
-                                    <Link
-                                        to="/privacy"
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="text-accent hover:text-accent font-semibold transition-colors"
-                                    >
+                                    <Link to="/privacy" target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
                                         Privacy Policy
                                     </Link>
                                 </label>
-
                             </div>
-
-                            {errors.acceptTerms && (
-                                <p className="mt-1 text-sm text-red-400">
-                                    {errors.acceptTerms.message}
-                                </p>
-                            )}
-
-                            <Button
-                                type="submit"
-
-                                className="
-                                w-full
-                                py-5
-                                text-lg
-                            "
-                            >
-                                {
-                                    loading
-                                        ? "Creating Account..."
-                                        : "Create Account"
-                                }
-                            </Button>
-                        </form>
-
-                        {/* FOOTER */}
-                        <div
-                            className="
-                            mt-10
-
-                            text-center
-
-                            text-fg/50
-                        "
-                        >
-
-                            Already have an account?{" "}
-
-                            <Link
-                                to="/login"
-
-                                className="
-                                text-accent
-                                hover:text-accent
-
-                                font-semibold
-                            "
-                            >
-                                Sign In
-                            </Link>
+                            <FieldError error={errors.acceptTerms} />
                         </div>
-                    </div>
-                </motion.div>
+
+                        <Button type="submit" disabled={loading} className="w-full">
+                            {loading ? "Creating account..." : "Create account"}
+                        </Button>
+                    </form>
+
+                    <p className="mt-6 text-center text-fg/70">
+                        Already have an account?{" "}
+                        <Link to="/login" className="font-medium text-accent hover:underline">
+                            Log in
+                        </Link>
+                    </p>
+                </AuthCard>
             </div>
-        </div>
+        </SkyScene>
     );
 }

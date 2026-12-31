@@ -137,7 +137,13 @@ function mergeCalendars(appwriteCalendars, localCalendars) {
             };
         }
 
-        return appCal;
+        /*
+        Descriptions aren't sent to Appwrite yet, so the
+        cloud copy never has one. Keep this device's.
+        */
+        return local?.description
+            ? { ...appCal, description: local.description }
+            : appCal;
     });
 
     /*

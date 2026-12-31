@@ -443,7 +443,7 @@ export default memo(function Calendar({
                         </button>
                     </div>
 
-                    <h1 className="text-5xl font-medium tracking-tight">
+                    <h1 className="text-5xl font-normal tracking-tight">
                         {monthNames[month]} {year}
                     </h1>
 
@@ -547,7 +547,7 @@ export default memo(function Calendar({
 
                     ${
                         isToday
-                            ? "border-accent/50 shadow-[0_0_30px_rgba(0,195,201,0.2)]"
+                            ? "border-accent/50 "
                             : "border-fg/10"
                     }
 

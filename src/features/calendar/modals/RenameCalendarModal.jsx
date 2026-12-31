@@ -152,7 +152,8 @@ export default function RenameCalendarModal({
                       onClick={(e) => e.stopPropagation()}
                       className={`
                 relative
-                overflow-hidden
+                max-h-[calc(100dvh-2rem)]
+                overflow-y-auto
                 w-full
                 max-w-2xl
                 rounded-2xl
@@ -199,7 +200,7 @@ export default function RenameCalendarModal({
                         <h2
                             className={`
                       text-4xl
-                      font-medium
+                      font-normal
                       tracking-tight
                       ${
                                 isDark
@@ -223,8 +224,7 @@ export default function RenameCalendarModal({
                             }
                     `}
                         >
-                          Rename and customize your
-                          workspace identity.
+                          Change its name, description, theme or icon.
                         </p>
                       </div>
 
@@ -285,7 +285,7 @@ export default function RenameCalendarModal({
                                 )
                             }
                             autoFocus
-                            placeholder="Workspace name..."
+                            placeholder="Calendar name"
                             className={`
                       w-full
                       px-5
@@ -332,7 +332,7 @@ export default function RenameCalendarModal({
                                     e.target.value
                                 )
                             }
-                            placeholder="Describe this workspace..."
+                            placeholder="What is this calendar for?"
                             className={`
                       w-full
                       px-5
@@ -403,7 +403,7 @@ export default function RenameCalendarModal({
                             >
                               {
                                   formData.name ||
-                                  "Untitled Workspace"
+                                  "Untitled calendar"
                               }
                             </div>
 

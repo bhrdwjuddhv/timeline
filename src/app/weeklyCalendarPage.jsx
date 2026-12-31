@@ -292,31 +292,10 @@ export default function WeeklyCalendarPage() {
 
         <div className="mb-10">
 
-          <div
-              className={`
-            inline-flex
-            items-center
-            gap-2
-            px-4
-            py-2
-            rounded-full
-            border
-            mb-5
-            ${
-                  isDark
-                      ? "border-white/10 bg-white/5 text-white/60"
-                      : "border-black/5 bg-white/70 text-zinc-600"
-              }
-          `}
-          >
-            <div className="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
-            Weekly timeline
-          </div>
-
           <h1
               className={`
             text-5xl
-            font-medium
+            font-normal
             tracking-tight
             mb-4
             ${isDark ? "text-white" : "text-zinc-900"}
@@ -390,7 +369,7 @@ export default function WeeklyCalendarPage() {
               <h2
                   className={`
                 text-lg
-                font-semibold
+                font-normal
                 mb-1
                 ${isDark ? "text-white" : "text-zinc-900"}
               `}
@@ -491,7 +470,7 @@ export default function WeeklyCalendarPage() {
                           font-medium
                           ${
                                 isToday
-                                    ? "rounded-full bg-accent text-[#09090B]"
+                                    ? "rounded-full bg-accent text-canvas"
                                     : isDark
                                         ? "text-white"
                                         : "text-zinc-900"

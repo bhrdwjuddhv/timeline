@@ -15,7 +15,7 @@ function Button({
         gap-2
         px-6
         py-3.5
-        rounded-2xl
+        rounded-lg
         font-medium
         transition-all
         duration-200

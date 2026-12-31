@@ -343,7 +343,8 @@ export default function CalendarTaskModal({
               rounded-2xl
               border border-fg/10
               bg-surface/95
-              overflow-hidden
+              max-h-[calc(100dvh-2rem)]
+              overflow-y-auto
               shadow-[0_20px_80px_rgba(0,0,0,0.5)]
             "
                     >
@@ -372,7 +373,7 @@ export default function CalendarTaskModal({
                                         }
                                     </div>
 
-                                    <h1 className="text-3xl font-medium text-fg">
+                                    <h1 className="text-3xl font-normal text-fg">
                                         {editingTask
                                             ? "Edit Task"
                                             : "Create Task"}

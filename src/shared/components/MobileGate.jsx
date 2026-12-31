@@ -42,38 +42,7 @@ export default function MobileGate({ children }) {
             "
         >
 
-            {/* GLOWS */}
 
-            <div
-                className="
-                    absolute
-                    w-[500px]
-                    h-[500px]
-
-                    rounded-full
-
-                    bg-accent/20
-
-                    blur-[120px]
-                "
-            />
-
-            <div
-                className="
-                    absolute
-                    bottom-0
-                    right-0
-
-                    w-[400px]
-                    h-[400px]
-
-                    rounded-full
-
-                    bg-accent/20
-
-                    blur-[120px]
-                "
-            />
 
             {/* CONTENT */}
 
@@ -125,7 +94,7 @@ export default function MobileGate({ children }) {
                         mt-8
 
                         text-3xl
-                        font-medium
+                        font-normal
                         tracking-tight
 
                         text-fg
@@ -144,7 +113,7 @@ export default function MobileGate({ children }) {
                         leading-7
                     "
                 >
-                    Timeline's workspace needs a bigger screen.
+                    Your calendars need a bigger screen.
                     Open it on a laptop or desktop.
                 </p>
 

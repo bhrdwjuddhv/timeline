@@ -143,7 +143,7 @@ export default function AcceptTermsModal({ onAccepted }) {
                     <h2
                         className="
                             text-3xl
-                            font-medium
+                            font-normal
                             tracking-tight
                             text-fg
                         "

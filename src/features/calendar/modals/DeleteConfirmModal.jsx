@@ -107,7 +107,7 @@ export default function DeleteConfirmModal({
                       <h2
                           className={`
                     text-3xl
-                    font-medium
+                    font-normal
                     tracking-tight
                     ${
                               isDark
@@ -133,7 +133,7 @@ export default function DeleteConfirmModal({
                           }
                   `}
                       >
-                        The workspace{" "}
+                        The calendar{" "}
 
                         <span
                             className={`

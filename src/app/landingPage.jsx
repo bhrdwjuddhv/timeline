@@ -1,51 +1,38 @@
-import { motion } from "motion/react";
-import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import Header from "../shared/components/header/header.jsx";
+import { Clouds } from "../shared/components/SkyScene.jsx";
+import {
+  CampaignCard,
+  HeroCalendar,
+  ShareCard,
+  ViewsCard,
+} from "../features/landing/landingScenes.jsx";
 
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-};
+const platforms = [
+  ["bi-instagram", "Instagram"],
+  ["bi-youtube", "YouTube"],
+  ["bi-linkedin", "LinkedIn"],
+  ["bi-twitter-x", "X"],
+  ["bi-pinterest", "Pinterest"],
+  ["bi-facebook", "Facebook"],
+];
 
-const features = [
+const extras = [
   {
-    icon: "bi-share",
-    title: "One-click sharing",
-    description:
-        "Share read-only calendar links instantly with teammates, clients, or collaborators.",
+    title: "Export to PNG or PDF",
+    text: "Download a clean snapshot of any calendar for a deck, a client, or the wall.",
   },
   {
-    icon: "bi-cloud-check",
-    title: "Cloud synced",
-    description:
-        "Powered by Appwrite for secure realtime sync across devices.",
+    title: "Edit while offline",
+    text: "Changes are kept in your browser and sync once you're connected again.",
   },
   {
-    icon: "bi-lightning-charge",
-    title: "Focused workflow",
-    description:
-        "Month, week, and day views with drag-and-drop scheduling that stays out of your way.",
-  },
-  {
-    icon: "bi-file-earmark-image",
-    title: "Export anywhere",
-    description:
-        "Download clean PNG or PDF calendar snapshots in seconds.",
-  },
-  {
-    icon: "bi-calendar3",
-    title: "Multi-workspace",
-    description:
-        "Create unlimited calendars for campaigns, launches, content, or teams.",
-  },
-  {
-    icon: "bi-phone",
-    title: "Responsive experience",
-    description:
-        "Optimized for desktop, tablets, and mobile planning workflows.",
+    title: "One calendar per client",
+    text: "Keep every brand or campaign separate, then see them together in the overview.",
   },
 ];
 
@@ -55,541 +42,173 @@ const socials = [
   { label: "X / Twitter", icon: "bi-twitter-x", url: "https://x.com/uddhavbhard" },
 ];
 
-// Mock data for the hero dashboard preview.
-const mockTasks = {
-  2: ["Reel teaser"],
-  6: ["Launch post", "Story poll"],
-  9: ["Newsletter"],
-  13: ["Campaign live"],
-  16: ["UGC recap"],
-  20: ["Blog draft"],
-  23: ["Podcast clip", "Carousel"],
-  27: ["Q2 report"],
-};
+const rise = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+});
 
-const syncLog = [
-  ["09:41:02", "calendar.sync", "ok"],
-  ["09:41:07", "task.create", "Launch post"],
-  ["09:42:15", "share.link", "read-only"],
-  ["09:43:30", "export.pdf", "1 page"],
-];
-
-function Eyebrow({ children }) {
-  return (
-      <div className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-        {children}
-      </div>
-  );
-}
-
-function PrimaryButton({ children, ...props }) {
-  return (
-      <button
-          {...props}
-          className="
-            group
-            inline-flex
-            items-center
-            gap-2
-            px-6
-            py-3
-            rounded-xl
-            font-medium
-            bg-fg
-            text-canvas
-            hover:bg-fg/85
-            hover:scale-[1.02]
-            active:scale-[0.98]
-            transition-all
-            cursor-pointer
-          "
-      >
-        {children}
-        <i className="bi bi-arrow-right text-sm transition-transform group-hover:translate-x-0.5" />
-      </button>
-  );
-}
-
-function DashboardMockup() {
-  return (
-      <div
-          className="
-            relative
-            rounded-2xl
-            border
-            border-fg/10
-            bg-surface/80
-            backdrop-blur-xl
-            shadow-2xl
-            shadow-black/10
-            dark:shadow-black/40
-            overflow-hidden
-            text-left
-          "
-      >
-
-        {/* WINDOW BAR */}
-        <div className="flex items-center justify-between px-4 h-11 border-b border-fg/[0.08]">
-          <div className="flex gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-fg/15" />
-            <span className="w-2.5 h-2.5 rounded-full bg-fg/15" />
-            <span className="w-2.5 h-2.5 rounded-full bg-fg/15" />
-          </div>
-          <div className="hidden sm:block font-mono text-[11px] text-fg/40">
-            timeline.app/workspace/marketing-q2
-          </div>
-          <div className="flex items-center gap-2 font-mono text-[11px] text-accent">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            synced
-          </div>
-        </div>
-
-        <div className="flex">
-
-          {/* SIDEBAR */}
-          <aside className="hidden md:flex flex-col w-48 shrink-0 border-r border-fg/[0.08] p-3 gap-1">
-            <div className="px-2 pb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-fg/35">
-              Workspaces
-            </div>
-            {[
-              ["bi-megaphone", "Marketing Q2", true],
-              ["bi-instagram", "Instagram"],
-              ["bi-youtube", "YouTube"],
-              ["bi-rocket-takeoff", "Product launch"],
-            ].map(([icon, name, active]) => (
-                <div
-                    key={name}
-                    className={`
-                      relative flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs
-                      ${active ? "bg-fg/[0.06] text-fg" : "text-fg/50"}
-                    `}
-                >
-                  {active && <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-full bg-accent" />}
-                  <i className={`bi ${icon}`} />
-                  {name}
-                </div>
-            ))}
-
-            <div className="mt-auto rounded-lg border border-fg/[0.08] p-2.5">
-              <div className="font-mono text-[10px] text-fg/40">storage</div>
-              <div className="mt-2 h-1 rounded-full bg-fg/10">
-                <div className="h-full w-2/5 rounded-full bg-accent" />
-              </div>
-            </div>
-          </aside>
-
-          {/* CALENDAR */}
-          <div className="flex-1 min-w-0 p-4 sm:p-5">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <div className="text-sm font-medium">May 2026</div>
-                <div className="font-mono text-[10px] text-fg/40">14 scheduled · 3 channels</div>
-              </div>
-              <div className="flex rounded-lg border border-fg/10 p-0.5 text-[11px]">
-                {["Month", "Week", "Day"].map((v, i) => (
-                    <span
-                        key={v}
-                        className={`px-2.5 py-1 rounded-md ${i === 0 ? "bg-fg/10 text-fg" : "text-fg/45"}`}
-                    >
-                      {v}
-                    </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-7 gap-1.5">
-              {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-                  <div key={d} className="pb-1 font-mono text-[10px] text-fg/35">{d}</div>
-              ))}
-              {Array.from({ length: 35 }).map((_, i) => {
-                const day = i - 2;
-                const inMonth = day >= 1 && day <= 31;
-                const today = day === 13;
-                return (
-                    <div
-                        key={i}
-                        className={`
-                          h-14 sm:h-16 rounded-md border p-1 overflow-hidden
-                          ${today ? "border-accent/50 bg-accent/[0.06]" : "border-fg/[0.06] bg-fg/[0.02]"}
-                          ${inMonth ? "" : "opacity-30"}
-                        `}
-                    >
-                      <div className={`text-[10px] ${today ? "text-accent" : "text-fg/40"}`}>
-                        {inMonth ? day : ""}
-                      </div>
-                      {(mockTasks[day] || []).map((t) => (
-                          <div
-                              key={t}
-                              className="mt-0.5 truncate rounded px-1 py-0.5 text-[9px] bg-accent/10 border border-accent/20 text-fg/80"
-                          >
-                            {t}
-                          </div>
-                      ))}
-                    </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* ACTIVITY */}
-          <aside className="hidden xl:block w-60 shrink-0 border-l border-fg/[0.08] p-4">
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-fg/35">
-              Execution log
-            </div>
-            <div className="mt-3 space-y-2.5 font-mono text-[11px]">
-              {syncLog.map(([time, event, detail]) => (
-                  <div key={time}>
-                    <div className="text-fg/35">{time}</div>
-                    <div className="text-fg/75">
-                      <span className="text-accent">{event}</span> {detail}
-                    </div>
-                  </div>
-              ))}
-            </div>
-
-            <div className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-fg/35">
-              Up next
-            </div>
-            <div className="mt-3 rounded-lg border border-fg/[0.08] bg-fg/[0.03] p-3">
-              <div className="flex items-center gap-2 text-xs">
-                <i className="bi bi-instagram text-accent" />
-                Instagram Campaign
-              </div>
-              <div className="mt-1 font-mono text-[10px] text-fg/40">Fri · 10:00</div>
-            </div>
-          </aside>
-        </div>
-      </div>
-  );
-}
+const skyButton =
+    "inline-flex items-center justify-center rounded-lg bg-[#0B0B0F] px-6 py-3.5 font-medium text-white transition-colors hover:bg-black dark:bg-white dark:text-[#0B0B0F] dark:hover:bg-white/90";
 
 export default function LandingPage() {
+  const signedIn = useSelector((state) => state.auth.status);
+  const start = signedIn ? "/dashboard" : "/signup";
 
-  const navigate =
-      useNavigate();
+  /* Pointer position across the hero, 0 to 1. Drives the window tilt and the grass drift. */
+  const pointerX = useMotionValue(0.5);
+  const pointerY = useMotionValue(0.5);
+  const reduce = useReducedMotion();
+  const drift = useSpring(
+      useTransform(pointerX, [0, 1], reduce ? [0, 0] : [14, -14]),
+      { stiffness: 50, damping: 20 }
+  );
+
+  /* Arriving from another route with /#features: the browser can't scroll to it by itself. */
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
 
   return (
+      <div className="overflow-hidden bg-canvas text-fg">
 
-      <div className="relative min-h-screen overflow-hidden text-fg">
-
-        <Header />
-
-        {/* ========================================= */}
-        {/* AMBIENT BACKGROUND */}
-        {/* ========================================= */}
-
-        <div className="absolute inset-x-0 top-0 h-[1400px] pointer-events-none" aria-hidden>
-          <div className="absolute inset-0 bg-grid mask-grid-focus" />
-          <div className="absolute left-1/2 top-[620px] -translate-x-1/2 w-[900px] max-w-full h-[420px] rounded-full bg-accent/15 blur-[140px]" />
-          <div className="absolute left-[20%] top-[480px] w-[380px] h-[380px] rounded-full bg-sky-200/10 blur-[120px]" />
-          <div className="absolute right-[18%] top-[520px] w-[320px] h-[320px] rounded-full bg-fg/[0.06] blur-[120px]" />
-        </div>
-
-        {/* ========================================= */}
         {/* HERO */}
-        {/* ========================================= */}
 
-        <section className="relative z-10 max-w-6xl mx-auto px-6 pt-24 md:pt-32 pb-24 text-center">
+        <header
+            onPointerMove={(e) => {
+              pointerX.set(e.clientX / window.innerWidth);
+              pointerY.set(e.clientY / window.innerHeight);
+            }}
+            className="relative h-[960px] overflow-hidden bg-linear-to-b from-sky from-40% to-sky-low text-white md:h-[1080px]"
+        >
+          <Clouds>
+            <img src="/cloud-2.webp" alt="" className="cloud left-[14%] top-[390px] hidden w-56 -scale-x-100 opacity-80 [--sway:16px] [animation-duration:32s] lg:block" />
+          </Clouds>
+          <Header />
 
-          <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="
-                inline-flex
-                items-center
-                gap-2.5
-                px-3.5
-                py-1.5
-                rounded-full
-                border
-                border-fg/10
-                bg-fg/[0.03]
-                backdrop-blur-xl
-                text-sm
-                text-fg/60
-              "
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            Creative planning, reimagined.
-          </motion.div>
-
-          <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="
-                mt-8
-                text-5xl
-                sm:text-6xl
-                md:text-7xl
-                font-medium
-                tracking-tight
-                leading-[1.02]
-              "
-          >
-            Turn content chaos
-            <br />
-            <span className="text-fg/40">into visual clarity.</span>
-          </motion.h1>
-
-          <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="mt-7 text-lg leading-8 text-fg/55 max-w-2xl mx-auto"
-          >
-            A calendar command center for creators, startups, teams,
-            and agencies — plan, schedule, share, and export
-            every campaign from one place.
-          </motion.p>
-
-          <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-wrap justify-center gap-3 mt-10"
-          >
-            <PrimaryButton onClick={() => navigate("/signup")}>
-              Start Planning
-            </PrimaryButton>
-
-            <button
-                onClick={() => navigate("/dashboard/gallery")}
-                className="
-                  px-6
-                  py-3
-                  rounded-xl
-                  font-medium
-                  border
-                  border-fg/15
-                  text-fg/80
-                  hover:text-fg
-                  hover:bg-fg/5
-                  hover:border-fg/25
-                  transition-all
-                  cursor-pointer
-                "
+          <div className="relative z-10 mx-auto max-w-4xl px-6 pt-12 text-center md:pt-16">
+            <motion.h1
+                {...rise()}
+                className="font-serif text-[clamp(2.9rem,7vw,5.25rem)] font-light leading-none tracking-[-0.045em] text-balance"
             >
-              Explore Workspace
-            </button>
-          </motion.div>
+              Turn content chaos into visual clarity
+            </motion.h1>
+            <motion.p {...rise(0.08)} className="mx-auto mt-6 max-w-xl text-lg leading-7 text-white/85 text-pretty">
+              Plan, schedule and share every campaign from one calendar.
+              Made for creators, startups and agencies.
+            </motion.p>
+            <motion.div {...rise(0.16)} className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+              <Link to={start} className={skyButton}>
+                {signedIn ? "Open my calendars" : "Start planning"}
+              </Link>
+              <a href="#features" className="py-2 font-medium underline-offset-4 hover:underline">
+                See how it works
+              </a>
+            </motion.div>
+          </div>
 
-          {/* DASHBOARD MOCKUP */}
           <motion.div
+              {...rise(0.25)}
               id="product"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mt-20 scroll-mt-24"
+              className="relative mx-auto mt-14 max-w-6xl scroll-mt-6 px-5 md:px-8"
           >
-            <DashboardMockup />
-          </motion.div>
-        </section>
-
-        {/* ========================================= */}
-        {/* FEATURES */}
-        {/* ========================================= */}
-
-        <section id="features" className="relative z-10 max-w-6xl mx-auto px-6 py-28 scroll-mt-16">
-
-          <motion.div {...fadeUp} className="max-w-2xl">
-            <Eyebrow>Features</Eyebrow>
-            <h2 className="mt-5 text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-              Everything needed for
-              <span className="text-fg/40"> modern planning.</span>
-            </h2>
+            <HeroCalendar pointerX={pointerX} pointerY={pointerY} />
           </motion.div>
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mt-14">
-            {features.map((feature, i) => (
-                <motion.div
-                    key={feature.title}
-                    {...fadeUp}
-                    transition={{ ...fadeUp.transition, delay: (i % 3) * 0.08 }}
-                    className="
-                      group
-                      rounded-2xl
-                      border
-                      border-fg/10
-                      bg-fg/[0.03]
-                      p-7
-                      hover:border-fg/20
-                      hover:bg-fg/[0.05]
-                      transition-colors
-                      duration-300
-                    "
-                >
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-accent/10 text-accent ring-1 ring-inset ring-accent/20">
-                    <i className={`bi ${feature.icon}`} />
-                  </div>
+          <motion.div
+              aria-hidden
+              style={{ x: drift }}
+              className="hills pointer-events-none absolute -inset-x-5 bottom-0 z-10 h-[420px] md:h-[520px]"
+          />
 
-                  <h3 className="mt-6 text-lg font-medium">
-                    {feature.title}
-                  </h3>
-
-                  <p className="mt-2 text-fg/55 leading-7">
-                    {feature.description}
-                  </p>
-                </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* ========================================= */}
-        {/* SHARE SECTION */}
-        {/* ========================================= */}
-
-        <section id="sharing" className="relative z-10 max-w-6xl mx-auto px-6 py-28 scroll-mt-16">
-
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-
-            <motion.div {...fadeUp}>
-              <Eyebrow>Instant sharing</Eyebrow>
-              <h2 className="mt-5 text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-                Share calendars
-                <span className="text-fg/40"> in one click.</span>
-              </h2>
-              <p className="mt-6 text-lg leading-8 text-fg/55">
-                Send read-only calendar links to teammates,
-                clients, or collaborators instantly.
-              </p>
-            </motion.div>
-
-            <motion.div
-                {...fadeUp}
-                className="rounded-2xl border border-fg/10 bg-fg/[0.03] backdrop-blur-xl p-5"
+          <div className="absolute inset-x-0 bottom-0 z-10 bg-linear-to-t from-black/60 to-transparent px-6 pb-9 pt-24">
+            <ul
+                aria-label="Platforms you can plan for"
+                className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-3 text-lg font-medium md:justify-between md:text-xl"
             >
-              <div className="flex items-center gap-3 rounded-xl border border-fg/10 bg-canvas/60 p-2 pl-4">
-                <i className="bi bi-link-45deg text-fg/40" />
-                <div className="flex-1 truncate font-mono text-sm text-fg/60">
-                  https://timeline.app/shared/calendar/marketing-q2
-                </div>
-                <button className="px-4 py-2 rounded-lg text-sm font-medium bg-fg text-canvas hover:bg-fg/85 transition-colors cursor-pointer">
-                  Copy Link
-                </button>
-              </div>
-
-              <div className="mt-5 space-y-2 font-mono text-xs">
-                {[
-                  ["access", "read-only", "anyone with link"],
-                  ["viewer", "opened", "2 min ago"],
-                  ["export", "png", "1920×1080"],
-                ].map(([k, v, meta]) => (
-                    <div key={k} className="flex items-center justify-between rounded-lg px-3 py-2 bg-fg/[0.03]">
-                      <span className="text-fg/45">{k}</span>
-                      <span className="text-accent">{v}</span>
-                      <span className="text-fg/35">{meta}</span>
-                    </div>
-                ))}
-              </div>
-            </motion.div>
+              {platforms.map(([icon, name]) => (
+                  <li key={name} className="flex items-center gap-2.5">
+                    <i className={`bi ${icon}`} />
+                    {name}
+                  </li>
+              ))}
+            </ul>
           </div>
-        </section>
+        </header>
 
-        {/* ========================================= */}
-        {/* CTA */}
-        {/* ========================================= */}
+        {/* FEATURES */}
 
-        <section className="relative z-10 max-w-6xl mx-auto px-6 pb-28">
-          <motion.div
-              {...fadeUp}
-              className="relative overflow-hidden rounded-2xl border border-fg/10 bg-fg/[0.03] px-8 py-20 text-center"
-          >
-            <div className="absolute inset-0 bg-grid mask-grid-focus pointer-events-none" aria-hidden />
-            <div className="absolute left-1/2 -bottom-40 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-accent/15 blur-[120px] pointer-events-none" aria-hidden />
-
-            <div className="relative">
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">
-                Ready to take control
-                <span className="text-fg/40"> of your content?</span>
+        <main className="mx-auto max-w-7xl px-5 md:px-8">
+          <section id="features" className="scroll-mt-4 pt-24 md:pt-32">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <h2 className="max-w-xl font-serif text-5xl font-light leading-none tracking-[-0.04em] text-balance md:text-6xl">
+                Everything you need to plan ahead
               </h2>
-              <p className="mt-6 text-lg leading-8 text-fg/55 max-w-2xl mx-auto">
-                Organize creative workflows, collaborate visually,
-                and turn chaos into clarity.
+              <p className="max-w-md text-lg leading-7 text-fg/70">
+                Drop posts onto days, move them when plans change,
+                and keep everyone looking at the same calendar.
               </p>
-              <div className="mt-10">
-                <PrimaryButton onClick={() => navigate("/signup")}>
-                  Start Free
-                </PrimaryButton>
-              </div>
             </div>
-          </motion.div>
-        </section>
 
-        {/* ========================================= */}
-        {/* CONTACT */}
-        {/* ========================================= */}
+            <div className="mt-14 grid gap-5 lg:grid-cols-5">
+              <ShareCard />
+              <ViewsCard />
+              <CampaignCard />
+            </div>
 
-        <section className="relative z-10 max-w-6xl mx-auto px-6 pb-28">
-          <motion.div
-              {...fadeUp}
-              className="rounded-2xl border border-fg/10 bg-fg/[0.02] px-8 py-16 text-center"
-          >
-            <Eyebrow>Developer</Eyebrow>
+            <dl className="mt-16 grid gap-10 md:grid-cols-3">
+              {extras.map(({ title, text }) => (
+                  <div key={title}>
+                    <dt className="text-lg font-medium">{title}</dt>
+                    <dd className="mt-2 max-w-sm leading-7 text-fg/70">{text}</dd>
+                  </div>
+              ))}
+            </dl>
+          </section>
 
-            <h2 className="mt-5 text-3xl md:text-4xl font-medium tracking-tight">
-              Get in touch
-            </h2>
+          {/* CONTACT */}
 
-            <p className="mt-4 text-lg leading-8 text-fg/55 max-w-xl mx-auto">
-              Have feedback, questions, or ideas?
-              Reach out on any of these platforms
-              or leave a quick note.
-            </p>
-
-            <div className="mt-10 flex items-center justify-center gap-3 flex-wrap">
+          <section className="flex flex-col gap-8 py-24 md:flex-row md:items-center md:justify-between md:py-32">
+            <div>
+              <h2 className="font-serif text-4xl font-light tracking-[-0.03em]">Questions or ideas?</h2>
+              <p className="mt-3 text-lg text-fg/70">Send a note, or find me on any of these.</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               {socials.map((link) => (
                   <a
                       key={link.label}
                       href={link.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="
-                        flex
-                        items-center
-                        gap-2.5
-                        px-5
-                        py-2.5
-                        rounded-xl
-                        border
-                        border-fg/10
-                        text-sm
-                        text-fg/65
-                        hover:text-fg
-                        hover:bg-fg/5
-                        hover:border-fg/20
-                        transition-all
-                      "
+                      className="flex items-center gap-2 py-2 text-fg/75 transition-colors hover:text-fg"
                   >
                     <i className={`bi ${link.icon}`} />
                     {link.label}
                   </a>
               ))}
+              <a
+                  href="https://www.candiq.app/feedback/e3mpAgO7"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-lg bg-fg px-6 py-3 font-medium text-canvas transition-colors hover:bg-fg/85"
+              >
+                Leave feedback
+              </a>
             </div>
+          </section>
+        </main>
 
-            <a
-                href="https://www.candiq.app/feedback/e3mpAgO7"
-                target="_blank"
-                rel="noreferrer"
-                className="
-                  inline-flex
-                  items-center
-                  gap-2
-                  mt-8
-                  px-6
-                  py-3
-                  rounded-xl
-                  font-medium
-                  bg-fg
-                  text-canvas
-                  hover:bg-fg/85
-                  transition-colors
-                "
-            >
-              <i className="bi bi-chat-square-text" />
-              Leave Feedback
-            </a>
-          </motion.div>
+        {/* CLOSING CTA */}
+
+        <section className="relative isolate overflow-hidden bg-linear-to-b from-sky to-sky-low px-6 pb-80 pt-24 text-center text-white md:pb-96">
+          <div className="hills absolute inset-x-0 bottom-0 -z-10 h-[360px] md:h-[440px]" aria-hidden />
+          <h2 className="mx-auto max-w-2xl font-serif text-5xl font-light leading-none tracking-[-0.04em] text-balance md:text-6xl">
+            Ready to take control of your content?
+          </h2>
+          <Link to={start} className={`${skyButton} mt-9`}>
+            {signedIn ? "Open my calendars" : "Start free"}
+          </Link>
         </section>
       </div>
   );

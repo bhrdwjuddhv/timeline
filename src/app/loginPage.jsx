@@ -1,10 +1,9 @@
-import React, {
+import {
     useState,
 } from "react";
 
 import {
     Link,
-    useNavigate,
     Navigate,
 } from "react-router-dom";
 
@@ -16,10 +15,6 @@ import {
 import {
     useForm,
 } from "react-hook-form";
-
-import {
-    motion,
-} from "motion/react";
 
 import {
     login as authLogin,
@@ -39,11 +34,9 @@ import {
     bootstrapUserData,
 } from "@/shared/utils/cloudBootstrap.js";
 
-import {
-    Button,
-    Input,
-    Header
-} from "@/shared/components/index.js";
+import { Button, Input } from "@/shared/components/index.js";
+import SkyScene from "@/shared/components/SkyScene.jsx";
+import { AuthCard, FieldError } from "@/features/auth/authParts.jsx";
 
 /*
 Read from localStorage only as a fallback when
@@ -68,7 +61,6 @@ function Login() {
     */
 
     const dispatch = useDispatch();
-    const navigate = useNavigate();
 
     const authStatus = useSelector(
         (state) => state.auth.status
@@ -217,399 +209,55 @@ function Login() {
         };
 
     return (
-
-        <div
-            className="
-            relative
-            min-h-screen
-            overflow-hidden
-            bg-canvas
-        "
-        >
-
-            {/* HEADER */}
-            <Header />
-
-            {/* PAGE */}
-            <div
-                className="
-                relative
-                z-10
-
-                min-h-screen
-
-                flex
-                items-center
-                justify-center
-
-                px-6
-                pt-32
-                pb-16
-            "
+        <SkyScene>
+            <AuthCard
+                title="Welcome back"
+                text="Log in to pick up where you left off."
+                error={error}
+                onGoogle={handleGoogleLogin}
             >
-
-                {/* GLOWS */}
-                <div
-                    className="
-                    absolute
-                    top-[-200px]
-                    left-[-100px]
-
-                    w-[600px]
-                    h-[600px]
-
-                    rounded-full
-
-                    bg-accent/20
-
-                    blur-[140px]
-                "
-                />
-
-                <div
-                    className="
-                    absolute
-                    bottom-[-200px]
-                    right-[-100px]
-
-                    w-[600px]
-                    h-[600px]
-
-                    rounded-full
-
-                    bg-accent/20
-
-                    blur-[140px]
-                "
-                />
-
-                {/* CARD */}
-                <motion.div
-
-                    initial={{
-                        opacity: 0,
-                        y: 20,
-                    }}
-
-                    animate={{
-                        opacity: 1,
-                        y: 0,
-                    }}
-
-                    transition={{
-                        duration: 0.45,
-                    }}
-
-                    className="
-                    relative
-                    z-10
-
-                    w-full
-                    max-w-lg
-
-                    rounded-2xl
-
-                    border
-                    border-fg/10
-
-                    bg-fg/[0.04]
-
-                    backdrop-blur-3xl
-
-                    shadow-2xl
-                    
-
-                    p-10
-                    md:p-14
-                "
-                >
-
-                    {/* LOGO */}
-                    <div className="text-center">
-
-                        <motion.div
-
-                            whileHover={{
-                                scale: 1.06,
-                                rotate: 4,
-                            }}
-
-                            className="
-                            mx-auto
-
-                            w-24
-                            h-24
-
-                            rounded-2xl
-
-                            overflow-hidden
-
-                            shadow-2xl
-                            
-                        "
-                        >
-
-                            <img
-                                src="/logo.webp"
-                                alt="Timeline"
-                                className="w-full h-full object-cover"
-                            />
-
-                        </motion.div>
-
-                        <h1
-                            className="
-                            mt-8
-
-                            text-5xl
-                            font-medium
-                            tracking-tight
-
-                            text-fg
-                        "
-                        >
-                            Welcome Back
-                        </h1>
-
-                        <p
-                            className="
-                            mt-5
-
-                            text-lg
-                            leading-8
-
-                            text-fg/60
-                        "
-                        >
-                            Continue building immersive
-                            creative planning systems.
-                        </p>
+                <form onSubmit={handleSubmit(login)} className="space-y-5">
+                    <div>
+                        <Input
+                            label="Email"
+                            type="email"
+                            autoComplete="email"
+                            {...register("email", {
+                                required: "Email is required",
+                                pattern: {
+                                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                    message: "Enter a valid email address",
+                                },
+                            })}
+                        />
+                        <FieldError error={errors.email} />
                     </div>
 
-                    {/* ERROR */}
-                    {error && (
-
-                        <div
-                            className="
-                            mt-8
-
-                            rounded-2xl
-
-                            border
-                            border-red-500/20
-
-                            bg-red-500/10
-
-                            px-5
-                            py-4
-
-                            text-red-400
-                            text-sm
-                        "
-                        >
-                            {error}
-                        </div>
-                    )}
-
-                    {/* GOOGLE */}
-                    <button
-                        type="button"
-
-                        onClick={handleGoogleLogin}
-
-                        className="
-                        w-full
-                        mt-10
-                        flex
-                        items-center
-                        justify-center
-                        gap-4
-                        hover:cursor-pointer
-                        py-4
-                        rounded-2xl
-                        border
-                        border-fg/10
-                        bg-fg/[0.03]
-                        hover:bg-fg/[0.06]
-                        hover:scale-[1.02]
-                        transition-all
-                    "
-                    >
-
-                        <div
-                            className="
-                            w-10
-                            h-10
-                            rounded-full
-                            bg-fg
-                            flex
-                            items-center
-                            justify-center
-                        "
-                        >
-
-                            <i className="bi bi-google text-canvas"></i>
-
-                        </div>
-
-                        <span
-                            className="
-                            text-fg
-                            font-semibold
-                            text-lg
-                        "
-                        >
-                        Continue with Google
-                    </span>
-                    </button>
-
-                    {/* DIVIDER */}
-                    <div
-                        className="
-                        flex
-                        items-center
-                        gap-5
-
-                        my-10
-                    "
-                    >
-
-                        <div className="flex-1 h-px bg-fg/10"></div>
-
-                        <span
-                            className="
-                            text-sm
-                            uppercase
-                            tracking-[0.25em]
-
-                            text-fg/40
-                        "
-                        >
-                        OR
-                    </span>
-
-                        <div className="flex-1 h-px bg-fg/10"></div>
+                    <div>
+                        <Input
+                            label="Password"
+                            type="password"
+                            autoComplete="current-password"
+                            {...register("password", {
+                                required: "Password is required",
+                            })}
+                        />
+                        <FieldError error={errors.password} />
                     </div>
 
-                    {/* FORM */}
-                    <form
-                        onSubmit={handleSubmit(login)}
-                        className="space-y-7"
-                    >
+                    <Button type="submit" disabled={loading} className="w-full">
+                        {loading ? "Logging in..." : "Log in"}
+                    </Button>
+                </form>
 
-                        {/* EMAIL */}
-                        <div>
-
-                            <Input
-                                label="Email"
-                                type="email"
-                                placeholder="Enter your email"
-
-                                {...register("email", {
-                                    required: "Email is required",
-
-                                    pattern: {
-                                        value:
-                                            /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-
-                                        message:
-                                            "Enter a valid email address",
-                                    },
-                                })}
-                            />
-
-                            {errors.email && (
-
-                                <p
-                                    className="
-                                    mt-2
-                                    text-sm
-                                    text-red-400
-                                "
-                                >
-                                    {errors.email.message}
-                                </p>
-                            )}
-                        </div>
-
-                        {/* PASSWORD */}
-                        <div>
-
-                            <Input
-                                label="Password"
-                                type="password"
-                                placeholder="Enter your password"
-
-                                {...register("password", {
-                                    required:
-                                        "Password is required",
-                                })}
-                            />
-
-                            {errors.password && (
-
-                                <p
-                                    className="
-                                    mt-2
-                                    text-sm
-                                    text-red-400
-                                "
-                                >
-                                    {errors.password.message}
-                                </p>
-                            )}
-                        </div>
-
-                        {/* SUBMIT */}
-                        <Button
-                            type="submit"
-
-                            className="
-                            w-full
-                            py-5
-                            text-lg
-                        "
-                        >
-                            {
-                                loading
-                                    ? "Signing In..."
-                                    : "Sign In"
-                            }
-                        </Button>
-                    </form>
-
-                    {/* FOOTER */}
-                    <div
-                        className="
-                        mt-10
-
-                        text-center
-
-                        text-fg/50
-                    "
-                    >
-
-                        Don't have an account?{" "}
-
-                        <Link
-                            to="/signup"
-
-                            className="
-                            text-accent
-                            hover:text-accent
-
-                            font-semibold
-
-                            transition-colors
-                        "
-                        >
-                            Create one
-                        </Link>
-                    </div>
-
-                </motion.div>
-            </div>
-        </div>
+                <p className="mt-6 text-center text-fg/70">
+                    New here?{" "}
+                    <Link to="/signup" className="font-medium text-accent hover:underline">
+                        Create an account
+                    </Link>
+                </p>
+            </AuthCard>
+        </SkyScene>
     );
 }
 

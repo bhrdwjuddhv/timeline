@@ -325,8 +325,6 @@ export default function BrandCalendarPage({
         if (readOnly) {
             return (
                 <div className="relative min-h-screen overflow-hidden bg-canvas flex items-center justify-center px-6">
-                    <div className="absolute top-[-200px] left-[-120px] w-[700px] h-[700px] rounded-full bg-accent/20 blur-[150px]" />
-                    <div className="absolute bottom-[-200px] right-[-120px] w-[700px] h-[700px] rounded-full bg-accent/20 blur-[150px]" />
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -337,7 +335,7 @@ export default function BrandCalendarPage({
                             <span className="text-5xl">📅</span>
                         </div>
 
-                        <h1 className="mt-10 text-4xl font-medium text-fg">
+                        <h1 className="mt-10 text-4xl font-normal text-fg">
                             Shared calendar not found
                         </h1>
 

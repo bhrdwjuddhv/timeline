@@ -87,33 +87,14 @@ export default function CalendarsGalleryPage() {
             className="relative flex-1 w-full p-6 overflow-hidden"
         >
 
-            {/* AMBIENT BACKGROUND */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-                <motion.div
-                    animate={{ scale: [1, 1.08, 1], opacity: [0.25, 0.45, 0.25], x: [0, 30, 0], y: [0, -20, 0] }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className={`absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full blur-[120px] ${isDark ? "bg-accent/10" : "bg-accent/5"}`}
-                />
-                <motion.div
-                    animate={{ scale: [1, 1.1, 1], opacity: [0.2, 0.35, 0.2], x: [0, -40, 0], y: [0, 40, 0] }}
-                    transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-                    className={`absolute bottom-[0%] right-[-10%] w-[45%] h-[45%] rounded-full blur-[120px] ${isDark ? "bg-accent/10" : "bg-accent/5"}`}
-                />
-            </div>
-
             {/* HEADER */}
             <div className="mb-14">
-                <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border mb-5 backdrop-blur-xl ${isDark ? "border-white/10 bg-white/5 text-white/60" : "border-black/5 bg-white/60 text-zinc-600"}`}>
-                    <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-                    Synced creative workspaces
-                </div>
-
-                <h1 className={`text-5xl font-medium tracking-tight ${isDark ? "text-white" : "text-zinc-900"}`}>
-                    Creative Workspaces
+                <h1 className={`text-5xl font-normal tracking-tight ${isDark ? "text-white" : "text-zinc-900"}`}>
+                    Your calendars
                 </h1>
 
                 <p className={`mt-4 text-lg max-w-2xl leading-8 ${isDark ? "text-white/60" : "text-zinc-600"}`}>
-                    Organize campaigns, content systems, launches, and creative planning inside immersive visual calendars.
+                    Keep one calendar for each brand, client or campaign.
                 </p>
             </div>
 
@@ -125,18 +106,17 @@ export default function CalendarsGalleryPage() {
                         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                         className="relative w-36 h-36 flex items-center justify-center mb-10"
                     >
-                        <div className="absolute inset-0 rounded-full blur-3xl opacity-50 bg-accent/10 text-accent ring-1 ring-inset ring-accent/20  " />
                         <div className={`relative z-10 w-20 h-20 rounded-2xl flex items-center justify-center text-4xl shadow-2xl ${isDark ? "bg-white/10 text-white" : "bg-white/70 text-zinc-900"}`}>
                             <i className="bi bi-stars"></i>
                         </div>
                     </motion.div>
 
-                    <h2 className={`text-3xl font-medium tracking-tight mb-4 ${isDark ? "text-white" : "text-zinc-900"}`}>
-                        Your workspace is still empty
+                    <h2 className={`text-3xl font-normal tracking-tight mb-4 ${isDark ? "text-white" : "text-zinc-900"}`}>
+                        No calendars yet
                     </h2>
 
                     <p className={`max-w-lg text-lg leading-8 mb-10 ${isDark ? "text-white/55" : "text-zinc-600"}`}>
-                        Start organizing your creative flow by creating your first cinematic planning workspace.
+                        Create a calendar, then add your first post.
                     </p>
 
                     <motion.button
@@ -146,7 +126,7 @@ export default function CalendarsGalleryPage() {
                         className="px-8 py-4 rounded-2xl font-semibold bg-fg text-canvas hover:bg-fg/85     shadow-2xl "
                     >
                         <i className="bi bi-plus-lg mr-2"></i>
-                        Create Workspace
+                        Create calendar
                     </motion.button>
                 </div>
 
@@ -164,7 +144,7 @@ export default function CalendarsGalleryPage() {
                             <i className="bi bi-plus-lg"></i>
                         </div>
                         <div className={`text-2xl font-medium tracking-tight ${isDark ? "text-white" : "text-zinc-900"}`}>
-                            Create Workspace
+                            Create calendar
                         </div>
                     </motion.button>
 
@@ -186,7 +166,7 @@ export default function CalendarsGalleryPage() {
                                         <div className="flex items-center gap-4">
                                             <div
                                                 className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl ring-1 ring-inset ring-fg/10"
-                                                style={{ background: `${calendar.color || "#00C3C9"}1f`, color: calendar.color || "#00C3C9" }}
+                                                style={{ background: `${calendar.color || "#0891A5"}1f`, color: calendar.color || "#0891A5" }}
                                             >
                                                 <i className={`bi ${calendar.icon || "bi-calendar3"}`}></i>
                                             </div>
@@ -219,7 +199,7 @@ export default function CalendarsGalleryPage() {
                                     </div>
 
                                     <p className={`text-sm leading-7 ${isDark ? "text-white/55" : "text-zinc-600"}`}>
-                                        {calendar.description || "Visual workspace for content planning and creative organization."}
+                                        {calendar.description || "No description yet"}
                                     </p>
                                 </div>
 
@@ -227,7 +207,7 @@ export default function CalendarsGalleryPage() {
                                 <div className={`relative mt-8 rounded-2xl overflow-hidden aspect-[16/10] ${isDark ? "bg-black/40 border border-white/5" : "bg-zinc-100/50 border border-black/5"}`}>
                                     <div
                                         className="absolute inset-0 opacity-20 blur-3xl"
-                                        style={{ background: `${calendar.color || "#00C3C9"}` }}
+                                        style={{ background: `${calendar.color || "#0891A5"}` }}
                                     />
                                     <div className="absolute inset-0 p-5 flex flex-col justify-between">
                                         <div>
@@ -260,7 +240,7 @@ export default function CalendarsGalleryPage() {
                                     </div>
 
                                     <button className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${isDark ? "bg-white/5 hover:bg-white/10 text-white" : "bg-black/[0.04] hover:bg-black/[0.08] text-zinc-900"}`}>
-                                        Open Workspace
+                                        Open calendar
                                     </button>
                                 </div>
                             </motion.div>

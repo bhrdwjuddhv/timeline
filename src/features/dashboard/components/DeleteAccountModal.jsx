@@ -126,7 +126,7 @@ export default function DeleteAccountModal({ isOpen, onClose }) {
                                     <h2
                                         className={`
                                             text-3xl
-                                            font-medium
+                                            font-normal
                                             tracking-tight
                                             ${isDark ? "text-white" : "text-zinc-900"}
                                         `}
@@ -255,7 +255,7 @@ export default function DeleteAccountModal({ isOpen, onClose }) {
                                     <h2
                                         className={`
                                             text-3xl
-                                            font-medium
+                                            font-normal
                                             tracking-tight
                                             ${isDark ? "text-white" : "text-zinc-900"}
                                         `}

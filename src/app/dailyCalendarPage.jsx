@@ -196,23 +196,6 @@ export default function DailyCalendarPage() {
           "
           >
 
-            {/* GLOW */}
-            <div
-                className="
-              absolute
-              -inset-40
-
-              bg-accent/10
-              
-              
-
-              blur-[120px]
-
-              rounded-full
-
-              -z-10
-            "
-            />
 
             {/* ICON */}
             <div
@@ -250,7 +233,7 @@ export default function DailyCalendarPage() {
             <h2
                 className={`
               text-5xl
-              font-medium
+              font-normal
               tracking-tight
               mb-5
 
@@ -278,9 +261,7 @@ export default function DailyCalendarPage() {
                 }
             `}
             >
-              Create your first workspace to
-              start seeing a cinematic daily
-              timeline of your creative tasks.
+              Create a calendar to see what's going out today.
             </p>
 
             {/* BUTTON */}
@@ -323,7 +304,7 @@ export default function DailyCalendarPage() {
 
               <i className="bi bi-plus-lg mr-2"></i>
 
-              Create Workspace
+              Create calendar
             </motion.button>
           </motion.div>
         </div>
@@ -362,120 +343,15 @@ export default function DailyCalendarPage() {
       >
 
         {/* ========================================= */}
-        {/* AMBIENT BACKGROUND */}
-        {/* ========================================= */}
-
-        <div
-            className="
-          absolute
-          inset-0
-          overflow-hidden
-          pointer-events-none
-          -z-10
-        "
-        >
-
-          {/* PRIMARY GLOW */}
-          <motion.div
-
-              animate={{
-                scale: [1, 1.08, 1],
-                opacity: [0.08, 0.14, 0.08],
-                x: [0, 50, 0],
-                y: [0, -30, 0],
-              }}
-
-              transition={{
-                duration: 22,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-
-              className="
-            absolute
-            top-[-10%]
-            left-[5%]
-
-            w-[700px]
-            h-[700px]
-
-            rounded-full
-            blur-[140px]
-
-            bg-accent/10
-          "
-          />
-
-          {/* SECONDARY */}
-          <motion.div
-
-              animate={{
-                scale: [1, 1.12, 1],
-                opacity: [0.05, 0.12, 0.05],
-                x: [0, -50, 0],
-                y: [0, 40, 0],
-              }}
-
-              transition={{
-                duration: 28,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-
-              className="
-            absolute
-            bottom-[-10%]
-            right-[0%]
-
-            w-[600px]
-            h-[600px]
-
-            rounded-full
-            blur-[140px]
-
-            bg-accent/10
-          "
-          />
-        </div>
-
-        {/* ========================================= */}
         {/* HEADER */}
         {/* ========================================= */}
 
         <div className="mb-12">
 
-          <div
-              className={`
-            inline-flex
-            items-center
-            gap-2
-
-            px-4
-            py-2
-
-            rounded-full
-
-            border
-
-            mb-5
-
-            ${
-                  isDark
-                      ? "border-white/10 bg-white/5 text-white/60"
-                      : "border-black/5 bg-white/70 text-zinc-600"
-              }
-          `}
-          >
-
-            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-
-            Live daily timeline
-          </div>
-
           <h1
               className={`
             text-5xl
-            font-medium
+            font-normal
             tracking-tight
             mb-4
 
@@ -746,7 +622,7 @@ export default function DailyCalendarPage() {
                                                 className="absolute inset-0 opacity-10 blur-3xl"
                                                 style={{
                                                   background:
-                                                      `${calendar?.color || "#00C3C9"}`,
+                                                      `${calendar?.color || "#0891A5"}`,
                                                 }}
                                             />
 
@@ -815,12 +691,12 @@ export default function DailyCalendarPage() {
                                                     style={{
                                                       background:
                                                           `${calendar?.color ||
-                                                          "#00C3C9"}33`,
+                                                          "#0891A5"}33`,
                                                     }}
                                                 >
                                                   {
                                                       calendar?.name ||
-                                                      "Workspace"
+                                                      "Calendar"
                                                   }
                                                 </div>
                                               </div>
@@ -999,7 +875,7 @@ export default function DailyCalendarPage() {
                                       className="absolute inset-0 opacity-10 blur-3xl"
                                       style={{
                                         background:
-                                            `${calendar?.color || "#00C3C9"}`,
+                                            `${calendar?.color || "#0891A5"}`,
                                       }}
                                   />
 
@@ -1025,12 +901,12 @@ export default function DailyCalendarPage() {
                                           style={{
                                             background:
                                                 `${calendar?.color ||
-                                                "#00C3C9"}33`,
+                                                "#0891A5"}33`,
                                           }}
                                       >
                                         {
                                             calendar?.name ||
-                                            "Workspace"
+                                            "Calendar"
                                         }
                                       </div>
 

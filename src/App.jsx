@@ -44,7 +44,7 @@ function readCached(key) {
 
 export default function App() {
 
-    const [loading, setLoading] = useState(true);
+    const [ready, setReady] = useState(false);
     const dispatch = useDispatch();
 
     useEffect(() => {
@@ -123,13 +123,13 @@ export default function App() {
                         }
                     }
 
-                } else {
-
-                    /*
-                    Not logged in — clear any previous session state.
-                    */
-                    dispatch(logout());
                 }
+
+                /*
+                No session: auth state already starts logged out.
+                Don't dispatch logout() here. The login page is usable
+                during this check, so it could undo a fresh login.
+                */
 
             } catch (error) {
 
@@ -138,7 +138,7 @@ export default function App() {
 
             } finally {
 
-                setLoading(false);
+                setReady(true);
             }
         };
 
@@ -150,35 +150,12 @@ export default function App() {
 
     }, [dispatch]);
 
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-canvas overflow-hidden relative">
-
-                <div className="absolute w-[500px] h-[500px] rounded-full bg-accent/20 blur-[120px]" />
-
-                <div className="relative z-10 flex flex-col items-center">
-                    <div className="w-24 h-24 rounded-2xl bg-accent/10 text-accent ring-1 ring-inset ring-accent/20    flex items-center justify-center shadow-2xl  animate-pulse">
-                        <i className="bi bi-stars text-4xl"></i>
-                    </div>
-
-                    <h1 className="mt-8 text-4xl font-medium tracking-tight text-fg">
-                        Timeline
-                    </h1>
-
-                    <p className="mt-3 text-fg/50">
-                        Restoring your workspace...
-                    </p>
-                </div>
-            </div>
-        );
-    }
-
     return (
         <ThemeProvider>
             <BrowserRouter>
                 <div className="min-h-screen flex flex-col">
                     <div className="flex-1">
-                        <AppRoutes />
+                        <AppRoutes ready={ready} />
                     </div>
                     <Footer />
                 </div>

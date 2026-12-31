@@ -64,7 +64,7 @@ export default function DailyCalendar() {
     <div>
       {/* HEADER */}
       <div className="mb-8">
-        <h1 className={`text-3xl font-semibold mb-1 ${isDark ? "text-white" : "text-zinc-900"}`}>
+        <h1 className={`text-3xl font-normal mb-1 ${isDark ? "text-white" : "text-zinc-900"}`}>
           Today
         </h1>
         <p className={`text-sm ${isDark ? "text-white/50" : "text-zinc-500"}`}>
@@ -86,7 +86,7 @@ export default function DailyCalendar() {
           }`}>
             <i className="bi bi-calendar-check"></i>
           </div>
-          <h2 className={`text-lg font-semibold mb-1 ${isDark ? "text-white" : "text-zinc-900"}`}>
+          <h2 className={`text-lg font-normal mb-1 ${isDark ? "text-white" : "text-zinc-900"}`}>
             Nothing scheduled today
           </h2>
           <p className={`text-sm ${isDark ? "text-white/40" : "text-zinc-500"}`}>

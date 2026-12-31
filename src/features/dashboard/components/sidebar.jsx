@@ -97,11 +97,7 @@ export default function Sidebar() {
         shadow-2xl
         backdrop-blur-3xl
         overflow-hidden
-        ${
-              isDark
-                  ? "border-white/10 bg-black/40"
-                  : "border-black/5 bg-white/60"
-          }
+        border-white/10 bg-field text-white
       `}
       >
 
@@ -135,11 +131,7 @@ export default function Sidebar() {
             group-hover:opacity-100
             transition-opacity
             duration-300
-            ${
-                  isDark
-                      ? "text-white"
-                      : "text-zinc-900"
-              }
+            text-white
           `}
           >
           Timeline
@@ -170,12 +162,8 @@ export default function Sidebar() {
                 overflow-hidden
                 ${
                           isActive
-                              ? isDark
-                                  ? "text-white bg-white/10"
-                                  : "text-zinc-900 bg-black/5"
-                              : isDark
-                                  ? "text-white/50 hover:text-white/80 hover:bg-white/5"
-                                  : "text-zinc-500 hover:text-zinc-800 hover:bg-black/5"
+                              ? "text-white bg-white/10"
+                              : "text-white/75 hover:text-white/80 hover:bg-white/5"
                       }
               `
                   }
@@ -194,7 +182,7 @@ export default function Sidebar() {
                       bottom-1/4
                       w-1
                       rounded-r-full
-                      bg-accent
+                      bg-white
                     `}
                           />
                       )}
@@ -209,7 +197,7 @@ export default function Sidebar() {
                     duration-300
                     ${
                               isActive
-                                  ? "scale-110 text-accent"
+                                  ? "scale-110"
                                   : "group-hover:scale-110"
                           }
                   `}
@@ -238,11 +226,7 @@ export default function Sidebar() {
           p-4
           border-t
           overflow-hidden
-          ${
-                isDark
-                    ? "border-white/10"
-                    : "border-black/5"
-            }
+          border-white/10
         `}
         >
 
@@ -259,11 +243,7 @@ export default function Sidebar() {
             text-sm
             font-semibold
             transition-all
-            ${
-                  isDark
-                      ? "text-white hover:bg-white/10"
-                      : "text-zinc-900 hover:bg-black/5"
-              }
+            text-white hover:bg-white/10
           `}
           >
 
@@ -273,7 +253,7 @@ export default function Sidebar() {
               ${
                     isDark
                         ? "bi-sun-fill text-yellow-400"
-                        : "bi-moon-fill text-accent"
+                        : "bi-moon-fill"
                 }
               text-xl
               shrink-0
@@ -301,11 +281,7 @@ export default function Sidebar() {
           relative
           px-4
           py-4
-          ${
-                isDark
-                    ? "border-white/10"
-                    : "border-black/5"
-            }
+          border-white/10
         `}
             ref={menuRef}
         >
@@ -319,11 +295,7 @@ export default function Sidebar() {
             rounded-2xl
             px-3
             py-3
-            ${
-                  isDark
-                      ? "bg-white/5"
-                      : "bg-black/[0.03]"
-              }
+            bg-white/5
           `}
           >
 
@@ -335,7 +307,7 @@ export default function Sidebar() {
                 w-11
                 h-11
                 rounded-2xl
-                bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
+                bg-white/15 text-white
                 
                 
                 flex
@@ -364,11 +336,7 @@ export default function Sidebar() {
                   text-sm
                   font-semibold
                   truncate
-                  ${
-                        isDark
-                            ? "text-white"
-                            : "text-zinc-900"
-                    }
+                  text-white
                 `}
                 >
                   {userData?.name || "User"}
@@ -378,11 +346,7 @@ export default function Sidebar() {
                     className={`
                   text-xs
                   truncate
-                  ${
-                        isDark
-                            ? "text-white/50"
-                            : "text-zinc-500"
-                    }
+                  text-white/75
                 `}
                 >
                   {userData?.email}
@@ -396,6 +360,7 @@ export default function Sidebar() {
                 className={`
               relative
               shrink-0
+              opacity-0 group-hover:opacity-100 focus-visible:opacity-100
               w-10
               h-10 hover:cursor-pointer
               rounded-xl
@@ -403,11 +368,7 @@ export default function Sidebar() {
               items-center
               justify-center
               transition-all
-              ${
-                    isDark
-                        ? "hover:bg-white/10 text-white/70"
-                        : "hover:bg-black/5 text-zinc-700"
-                }
+              hover:bg-white/10 text-white/70
             `}
             >
               <i className="bi bi-three-dots"></i>
@@ -441,11 +402,7 @@ export default function Sidebar() {
                 shadow-2xl
                 overflow-hidden
                 z-50
-                ${
-                          isDark
-                              ? "border-white/10 bg-black/60"
-                              : "border-black/5 bg-white/80"
-                      }
+                border-white/10 bg-field text-white
               `}
                   >
 
@@ -463,8 +420,8 @@ export default function Sidebar() {
                   text-sm
                   font-medium
                   transition-all
-                  text-red-500
-                  hover:bg-red-500/10
+                  text-red-300
+                  hover:bg-white/10
                 "
                     >
                       <i className="bi bi-box-arrow-right"></i>

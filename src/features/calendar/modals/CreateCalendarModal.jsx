@@ -176,7 +176,8 @@ export default function CreateCalendarModal({
                       onClick={(e) => e.stopPropagation()}
                       className={`
                 relative
-                overflow-hidden
+                max-h-[calc(100dvh-2rem)]
+                overflow-y-auto
                 w-full
                 max-w-2xl
                 rounded-2xl
@@ -196,34 +197,14 @@ export default function CreateCalendarModal({
                     <div className="absolute inset-0     pointer-events-none"></div>
 
                     {/* HEADER */}
-                    <div className="relative flex items-start justify-between mb-8">
+                    <div className="relative flex items-start justify-between mb-6">
 
                       <div>
-
-                        <div
-                            className="
-                      w-16
-                      h-16
-                      rounded-2xl
-                      bg-accent/10 text-accent ring-1 ring-inset ring-accent/20
-                      
-                      
-                      flex
-                      items-center
-                      justify-center
-                      
-                      shadow-2xl
-                      
-                      mb-5
-                    "
-                        >
-                          <i className="bi bi-stars text-2xl"></i>
-                        </div>
 
                         <h2
                             className={`
                       text-4xl
-                      font-medium
+                      font-normal
                       tracking-tight
                       ${
                                 isDark
@@ -232,7 +213,7 @@ export default function CreateCalendarModal({
                             }
                     `}
                         >
-                          Create Calendar
+                          Create a calendar
                         </h2>
 
                         <p
@@ -247,8 +228,7 @@ export default function CreateCalendarModal({
                             }
                     `}
                         >
-                          Design a visually immersive workspace
-                          for your content planning flow.
+                          Name it after a brand, client or campaign.
                         </p>
                       </div>
 
@@ -277,7 +257,7 @@ export default function CreateCalendarModal({
                     {/* FORM */}
                     <form
                         onSubmit={handleSubmit}
-                        className="relative space-y-8"
+                        className="relative space-y-6"
                     >
 
                       {/* NAME */}
@@ -356,7 +336,7 @@ export default function CreateCalendarModal({
                                     e.target.value
                                 )
                             }
-                            placeholder="Describe your workspace..."
+                            placeholder="What is this calendar for?"
                             className={`
                       w-full
                       px-5
@@ -395,7 +375,7 @@ export default function CreateCalendarModal({
                               }
                       `}
                           >
-                            Workspace Theme
+                            Theme
                           </label>
 
                           <div className="grid grid-cols-2 gap-3">
@@ -414,12 +394,7 @@ export default function CreateCalendarModal({
                                     className={`
                             relative
                             overflow-hidden hover:cursor-pointer
-                            px-4
-                            py-4
-                            rounded-2xl
-                            border
-                            transition-all
-                            duration-300
+                            flex items-center gap-3 px-3 py-3 rounded-2xl border transition-all duration-300
                             ${
                                         formData.theme === themeItem.value
                                             ? isDark
@@ -433,7 +408,7 @@ export default function CreateCalendarModal({
                                 >
 
                                   <div
-                                      className="w-8 h-8 rounded-xl mb-3"
+                                      className="w-6 h-6 shrink-0 rounded-lg"
                                       style={{
                                         background:
                                         themeItem.color,
@@ -474,7 +449,7 @@ export default function CreateCalendarModal({
                               }
                       `}
                           >
-                            Workspace Icon
+                            Icon
                           </label>
 
                           <div className="grid grid-cols-5 gap-3">
@@ -488,9 +463,7 @@ export default function CreateCalendarModal({
                                         handleChange("icon", icon)
                                     }
                                     className={`
-                            w-14
-                            h-14
-                            rounded-2xl hover:cursor-pointer
+                            w-full aspect-square rounded-2xl hover:cursor-pointer
                             flex
                             items-center
                             justify-center
@@ -566,7 +539,7 @@ export default function CreateCalendarModal({
                           {
                             isLoading
                                 ? "Creating..."
-                                : "Create Workspace"
+                                : "Create calendar"
                           }
                         </button>
                       </div>

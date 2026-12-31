@@ -34,7 +34,15 @@ import Protected from "@/app/AuthLayout.jsx";
 
 import MobileGate from "@/shared/components/MobileGate.jsx";
 
-export default function AppRoutes() {
+/*
+Until the session and calendars are restored, these routes stay blank:
+the dashboard would redirect to /login, and its orphan cleanup could
+discard cached tasks. Public pages render straight away.
+The custom loading screen goes here.
+*/
+const pending = <div className="min-h-screen bg-canvas" />;
+
+export default function AppRoutes({ ready }) {
 
     return (
 
@@ -86,7 +94,7 @@ export default function AppRoutes() {
                 path="/auth/callback"
 
                 element={
-                    <AuthCallbackPage />
+                    ready ? <AuthCallbackPage /> : pending
                 }
             />
 
@@ -98,13 +106,15 @@ export default function AppRoutes() {
                 path="/dashboard"
 
                 element={
-                    <Protected authentication={true}>
+                    ready ? (
+                        <Protected authentication={true}>
 
-                        <MobileGate>
-                            <Dashboard />
-                        </MobileGate>
+                            <MobileGate>
+                                <Dashboard />
+                            </MobileGate>
 
-                    </Protected>
+                        </Protected>
+                    ) : pending
                 }
             >
 
@@ -234,7 +244,7 @@ export default function AppRoutes() {
                                     mt-6
 
                                     text-3xl
-                                    font-semibold
+                                    font-normal
                                 "
                             >
                                 Page not found

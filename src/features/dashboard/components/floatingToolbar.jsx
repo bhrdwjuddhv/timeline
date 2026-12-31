@@ -555,7 +555,7 @@ export default function FloatingToolbar({
                                             </div>
 
                                             <p className="mt-2 text-sm leading-6 text-fg/50">
-                                                Personalize your workspace appearance.
+                                                Pick a colour for this calendar.
                                             </p>
 
                                         </div>
@@ -836,7 +836,7 @@ export default function FloatingToolbar({
                                     </div>
 
                                     <p className="mt-2 text-sm leading-6 text-fg/50">
-                                        Download your workspace in high-quality formats.
+                                        Download this calendar as an image or PDF.
                                     </p>
 
                                 </div>

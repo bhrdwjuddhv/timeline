@@ -16,11 +16,7 @@ export default function PrivacyPage() {
             "
         >
 
-            {/* GLOWS */}
 
-            <div className="fixed top-0 right-0 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[150px] pointer-events-none" />
-
-            <div className="fixed bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[150px] pointer-events-none" />
 
             <div
                 className="
@@ -58,7 +54,7 @@ export default function PrivacyPage() {
                 <h1
                     className="
                         text-5xl
-                        font-medium
+                        font-normal
                         tracking-tight
                     "
                 >
@@ -83,7 +79,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             1. What We Collect
                         </h2>
 
@@ -95,7 +91,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             2. Your Content
                         </h2>
 
@@ -107,7 +103,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             3. Local Storage
                         </h2>
 
@@ -119,7 +115,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             4. Sharing
                         </h2>
 
@@ -131,7 +127,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             5. No Ads, No Analytics, No Data Selling
                         </h2>
 
@@ -143,7 +139,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             6. Third-Party Services
                         </h2>
 
@@ -155,7 +151,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             7. Account Deletion
                         </h2>
 
@@ -167,7 +163,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             8. Data Retention
                         </h2>
 
@@ -179,7 +175,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             9. Changes to This Policy
                         </h2>
 
@@ -191,7 +187,7 @@ export default function PrivacyPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             10. Contact
                         </h2>
 

@@ -16,11 +16,7 @@ export default function TermsPage() {
             "
         >
 
-            {/* GLOWS */}
 
-            <div className="fixed top-0 left-0 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[150px] pointer-events-none" />
-
-            <div className="fixed bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[150px] pointer-events-none" />
 
             <div
                 className="
@@ -58,7 +54,7 @@ export default function TermsPage() {
                 <h1
                     className="
                         text-5xl
-                        font-medium
+                        font-normal
                         tracking-tight
                     "
                 >
@@ -83,7 +79,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             1. Acceptance of Terms
                         </h2>
 
@@ -95,7 +91,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             2. What Timeline Is
                         </h2>
 
@@ -107,7 +103,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             3. Your Account
                         </h2>
 
@@ -119,7 +115,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             4. Your Content
                         </h2>
 
@@ -135,7 +131,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             5. Acceptable Use
                         </h2>
 
@@ -147,7 +143,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             6. Account Deletion
                         </h2>
 
@@ -159,7 +155,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             7. Service Availability
                         </h2>
 
@@ -171,7 +167,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             8. Limitation of Liability
                         </h2>
 
@@ -183,7 +179,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             9. Changes to These Terms
                         </h2>
 
@@ -195,7 +191,7 @@ export default function TermsPage() {
 
                     <section>
 
-                        <h2 className="text-xl font-semibold text-fg mb-3">
+                        <h2 className="text-xl font-normal text-fg mb-3">
                             10. Contact
                         </h2>
 

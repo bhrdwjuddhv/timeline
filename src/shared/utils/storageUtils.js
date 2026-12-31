@@ -90,6 +90,7 @@ export function createCalendar(calendarData = {}) {
         id,
         appwriteId: null,
         name: normalizedName,
+        description: String(calendarData.description || "").trim(),
         theme: String(calendarData.theme || "midnight"),
         icon: String(calendarData.icon || "bi-calendar3"),
         shared: false,

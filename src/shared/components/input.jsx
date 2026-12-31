@@ -19,10 +19,9 @@ const Input = React.forwardRef(function Input(
                     htmlFor={id}
                     className="
                         inline-block
-                        mb-3
+                        mb-2
                         text-sm
-                        font-semibold
-                        tracking-wide
+                        font-medium
                         text-fg/70
                     "
                 >
@@ -36,19 +35,19 @@ const Input = React.forwardRef(function Input(
                 ref={ref}
                 className={`
                     w-full
-                    px-5
-                    py-4
-                    rounded-xl
+                    px-4
+                    py-3
+                    rounded-lg
                     border
-                    border-fg/10 bg-fg/[0.03] text-fg
-                    placeholder:text-fg/30
+                    border-fg/20 bg-fg/[0.03] text-fg
+                    placeholder:text-fg/55
                     outline-none
                     transition-all
                     duration-300
                     focus:border-accent/50
                     focus:ring-4
                     focus:ring-accent/10
-                    hover:border-fg/20
+                    hover:border-fg/35
                     ${className}
                 `}
                 {...props}

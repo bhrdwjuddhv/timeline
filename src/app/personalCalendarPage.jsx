@@ -232,23 +232,6 @@ export default function PersonalCalendarPage() {
           "
                 >
 
-                    {/* GLOW */}
-                    <div
-                        className="
-              absolute
-              -inset-40
-
-              bg-accent/10
-              
-              
-
-              blur-[120px]
-
-              rounded-full
-
-              -z-10
-            "
-                    />
 
                     {/* ICON */}
                     <motion.div
@@ -297,7 +280,7 @@ export default function PersonalCalendarPage() {
                     <h2
                         className={`
               text-5xl
-              font-medium
+              font-normal
               tracking-tight
               mb-5
 
@@ -308,7 +291,7 @@ export default function PersonalCalendarPage() {
                         }
             `}
                     >
-                        Your workspace is empty
+                        Nothing planned yet
                     </h2>
 
                     {/* TEXT */}
@@ -326,11 +309,7 @@ export default function PersonalCalendarPage() {
                         }
             `}
                     >
-                        Create your first cinematic
-                        calendar workspace to start
-                        organizing campaigns, launches,
-                        content systems, and creative
-                        planning.
+                        Create a calendar and its posts will show up here.
                     </p>
 
                     {/* BUTTON */}
@@ -373,7 +352,7 @@ export default function PersonalCalendarPage() {
 
                         <i className="bi bi-plus-lg mr-2"></i>
 
-                        Create Workspace
+                        Create calendar
                     </motion.button>
                 </motion.div>
             </div>
@@ -415,86 +394,6 @@ export default function PersonalCalendarPage() {
         flex-1
       "
         >
-
-            {/* ========================================= */}
-            {/* AMBIENT BACKGROUND */}
-            {/* ========================================= */}
-
-            <div
-                className="
-          absolute
-          inset-0
-          overflow-hidden
-          pointer-events-none
-          -z-10
-        "
-            >
-
-                {/* PRIMARY GLOW */}
-                <motion.div
-
-                    animate={{
-                        scale: [1, 1.08, 1],
-                        opacity: [0.08, 0.15, 0.08],
-                        x: [0, 40, 0],
-                        y: [0, -30, 0],
-                    }}
-
-                    transition={{
-                        duration: 22,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }}
-
-                    className={`
-            absolute
-            top-[-10%]
-            left-[10%]
-
-            w-[700px]
-            h-[700px]
-
-            rounded-full
-            blur-[140px]
-
-            ${
-                        selectedTheme?.accent ||
-                        "bg-accent"
-                    }
-          `}
-                />
-
-                {/* SECONDARY GLOW */}
-                <motion.div
-
-                    animate={{
-                        scale: [1, 1.1, 1],
-                        opacity: [0.05, 0.12, 0.05],
-                        x: [0, -40, 0],
-                        y: [0, 50, 0],
-                    }}
-
-                    transition={{
-                        duration: 28,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }}
-
-                    className="
-            absolute
-            bottom-[-10%]
-            right-[0%]
-
-            w-[600px]
-            h-[600px]
-
-            rounded-full
-            blur-[130px]
-
-            bg-accent/20
-          "
-                />
-            </div>
 
             {/* ========================================= */}
             {/* TOOLBAR */}
@@ -570,7 +469,7 @@ export default function PersonalCalendarPage() {
                     },
 
                     {
-                        label: "Workspaces",
+                        label: "Calendars",
                         value: calendars.length,
                         icon: "bi-collection-fill",
                         glow: "bg-accent/10 text-accent ring-accent/20",
